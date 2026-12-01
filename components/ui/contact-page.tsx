@@ -34,7 +34,7 @@ const PROJECT_TYPES = [
   "Bathroom Renovation",
   "Basement Finishing",
   "Room Addition",
-  "Exterior & Historic Restoration",
+  "Exterior Renovation",
   "Other",
 ];
 

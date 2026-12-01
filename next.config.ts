@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
         destination: "/privacy-policy",
         permanent: true,
       },
+      {
+        source: "/services/exterior-historic-restoration",
+        destination: "/services/exterior-renovation",
+        permanent: true,
+      },
     ];
   },
 };

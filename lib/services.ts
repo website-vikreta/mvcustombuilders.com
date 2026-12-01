@@ -41,14 +41,14 @@ export const SERVICES: Service[] = [
     ],
     image: "/images/services/whole-home-renovation.webp",
     imageAlt:
-      "Two-story house mid-renovation, framed and sheathed with windows staged for install.",
+      "Open-plan kitchen and living space with a white staircase, finished after a full renovation.",
   },
   {
     slug: "kitchen-remodeling",
     title: "Kitchen Remodeling",
     category: "Interior",
     description:
-      "Custom cabinetry, integrated appliances, and stone counters in layouts built for how you live, matched to the home's original character.",
+      "Custom cabinetry, integrated appliances, and stone counters in layouts built for how you actually live.",
     eyebrow: "built around how you actually cook",
     intro:
       "Most kitchen problems are layout problems: a dead corner, a fridge that blocks the door, an island nobody can walk around. We rework the layout first, then bring in the cabinetry, counters, and appliances that fit it.",
@@ -61,17 +61,17 @@ export const SERVICES: Service[] = [
     ],
     image: "/images/services/kitchen-remodeling.webp",
     imageAlt:
-      "Kitchen mid-remodel with cabinets wrapped in protective plastic sheeting.",
+      "Finished white kitchen with a wood-front island, quartz counters, and pendant lights.",
   },
   {
     slug: "bathroom-renovation",
     title: "Bathroom Renovation",
     category: "Interior",
     description:
-      "Custom tile work, glass walk-in enclosures, heated floors, and top-tier plumbing fixtures, fitted into the footprint an older home actually gives you.",
+      "Custom tile work, glass walk-in enclosures, heated floors, and top-tier plumbing fixtures, fitted into the footprint you already have.",
     eyebrow: "small footprint, no wasted inch",
     intro:
-      "Old bathrooms rarely give you a clean rectangle to work with. We plan around the plumbing stack and the framing that's actually there, then fit a walk-in shower, real storage, and floor heat into the space without a full addition.",
+      "Most bathrooms don't give you a clean rectangle to work with. We plan around the plumbing stack and the framing that's actually there, then fit a walk-in shower, real storage, and floor heat into the space without a full addition.",
     included: [
       "Custom tile showers and walk-in enclosures",
       "Vanity, storage, and lighting layout",
@@ -81,7 +81,7 @@ export const SERVICES: Service[] = [
     ],
     image: "/images/services/bathroom-renovation.webp",
     imageAlt:
-      "Finished modern bathroom with a glass walk-in shower and double vanity.",
+      "Finished bathroom with a frameless glass shower, lit mirror, and matte black fixtures.",
   },
   {
     slug: "basement-finishing",
@@ -101,7 +101,7 @@ export const SERVICES: Service[] = [
     ],
     image: "/images/services/basement-finishing.webp",
     imageAlt:
-      "Bright finished basement room with wood flooring and fresh white walls.",
+      "Finished basement with a poured epoxy floor, recessed lighting, and white walls.",
   },
   {
     slug: "room-additions",
@@ -121,27 +121,27 @@ export const SERVICES: Service[] = [
     ],
     image: "/images/services/room-additions.webp",
     imageAlt:
-      "Roof trusses and rafters framed against the sky on an addition in progress.",
+      "New addition framed and sheathed onto the side of an existing house in winter.",
   },
   {
-    slug: "exterior-historic-restoration",
-    title: "Exterior & Historic Restoration",
+    slug: "exterior-renovation",
+    title: "Exterior Renovation",
     category: "Exterior",
     description:
-      "Masonry, siding, decking, and concrete work that respects the original materials and detailing instead of fighting the home's era.",
-    eyebrow: "restore the original detail, not replace it",
+      "Porches, entry stairs, masonry, walkways, and driveways, rebuilt to take the weather and sit right with the rest of the house.",
+    eyebrow: "the first thing anyone sees",
     intro:
-      "Historic homes have trim profiles, masonry patterns, and proportions that a generic remodel erases. We match materials and detailing to the home's actual era instead of defaulting to whatever's fastest to install.",
+      "The outside of a house takes the weather every day of the year. We rebuild porches and stairs, repair masonry, and redo concrete, pavers, and driveways with materials that hold up, finished so the new work looks like it belongs.",
     included: [
+      "Porch and entry stair rebuilds",
+      "Railings, columns, and exterior trim",
       "Masonry repair and repointing",
-      "Historic-profile trim and siding replication",
-      "Decking and porch reconstruction",
-      "Concrete and hardscape repair",
-      "Material sourcing to match original detailing",
+      "Concrete, paver walkways, and driveways",
+      "Grading and drainage away from the house",
     ],
-    image: "/images/services/exterior-historic-restoration.webp",
+    image: "/images/services/exterior-renovation.webp",
     imageAlt:
-      "Classic white colonial home exterior with black shutters and a covered porch.",
+      "Two-story home with a renovated front porch, white railings, and a paver walkway.",
   },
   {
     slug: "framing-structural-repair",
@@ -161,7 +161,7 @@ export const SERVICES: Service[] = [
     ],
     image: "/images/services/framing-structural-repair.webp",
     imageAlt:
-      "Close-up of wood roof framing showing rafters and structural joints.",
+      "Room opened to the studs mid-renovation, with a crew member working at the window.",
   },
   {
     slug: "foundation-masonry-repair",
@@ -181,7 +181,7 @@ export const SERVICES: Service[] = [
     ],
     image: "/images/services/foundation-masonry-repair.webp",
     imageAlt:
-      "Weathered brick foundation wall showing the mortar joints and coursing.",
+      "Footing forms with rebar set in an excavated trench beside a house.",
   },
   {
     slug: "electrical-plumbing-upgrades",
@@ -210,7 +210,7 @@ export const SERVICES: Service[] = [
       "Hardwood refinishing, engineered wood, and tile installed level and square, matched to a home's existing subfloor and transitions.",
     eyebrow: "level, square, and matched to the room",
     intro:
-      "Old subfloors are rarely level, and a floor installed out of square to the room shows it in every doorway transition. We check the subfloor first, then install hardwood, engineered wood, or tile so it sits flat and lines up.",
+      "Subfloors are rarely perfectly level, and a floor installed out of square to the room shows it in every doorway transition. We check the subfloor first, then install hardwood, engineered wood, or tile so it sits flat and lines up.",
     included: [
       "Hardwood refinishing and repair",
       "Engineered wood installation",
@@ -219,17 +219,17 @@ export const SERVICES: Service[] = [
       "Transition and trim work between rooms",
     ],
     image: "/images/services/flooring-installation.webp",
-    imageAlt: "Living room with finished wide-plank wood flooring and natural light.",
+    imageAlt: "Commercial floor where patterned cement tile meets gray plank flooring.",
   },
   {
     slug: "custom-cabinetry-millwork",
     title: "Custom Cabinetry & Millwork",
     category: "Interior",
     description:
-      "Built-in shelving, trim work, and cabinetry made to fit an older home's actual dimensions, not stock sizes forced into the space.",
+      "Built-in shelving, trim work, and cabinetry made to fit your room's actual dimensions, not stock sizes forced into the space.",
     eyebrow: "built to the room's real dimensions",
     intro:
-      "Stock cabinetry assumes a standard room, and older homes rarely have one. We build shelving, built-ins, and trim to the actual dimensions of the space instead of forcing stock sizes into a gap they don't fit.",
+      "Stock cabinetry assumes a standard room, and real rooms rarely are one. We build shelving, built-ins, and trim to the actual dimensions of the space instead of forcing stock sizes into a gap they don't fit.",
     included: [
       "Built-in shelving and window seats",
       "Custom kitchen and bath cabinetry",
@@ -238,7 +238,7 @@ export const SERVICES: Service[] = [
       "Finish carpentry matched to existing millwork",
     ],
     image: "/images/services/custom-cabinetry-millwork.webp",
-    imageAlt: "Custom wood kitchen cabinetry with an integrated island and paneling.",
+    imageAlt: "Wood-front double vanity with a quartz top in a finished bathroom.",
   },
   {
     slug: "interior-painting-drywall",
@@ -248,7 +248,7 @@ export const SERVICES: Service[] = [
       "Skim-coated walls, patched plaster, and finish painting that hides repairs instead of drawing attention to where old and new meet.",
     eyebrow: "the wall disappears, not the repair",
     intro:
-      "A patch that's visible under the paint is a patch done wrong. We skim-coat and finish walls so the repaired section blends into the original plaster or drywall instead of standing out every time the light hits it.",
+      "A patch that's visible under the paint is a patch done wrong. We skim-coat and finish walls so the repaired section blends into the wall around it instead of standing out every time the light hits it.",
     included: [
       "Skim-coating and plaster patching",
       "Drywall installation and repair",
@@ -276,7 +276,7 @@ export const SERVICES: Service[] = [
       "Spot repairs for isolated leaks",
     ],
     image: "/images/services/roof-replacement-repair.webp",
-    imageAlt: "Roofer removing old shingles from a residential roof deck.",
+    imageAlt: "Two-story house with the roof opened up to the framing during a roof replacement.",
   },
   {
     slug: "siding-exterior-cladding",
@@ -295,7 +295,7 @@ export const SERVICES: Service[] = [
       "Moisture barrier inspection before install",
     ],
     image: "/images/services/siding-exterior-cladding.webp",
-    imageAlt: "Close-up of white horizontal siding cladding on a house exterior.",
+    imageAlt: "House with new navy siding installed and materials staged in the yard.",
   },
   {
     slug: "deck-patio-construction",
@@ -314,7 +314,7 @@ export const SERVICES: Service[] = [
       "Grading and drainage around the patio",
     ],
     image: "/images/services/deck-patio-construction.webp",
-    imageAlt: "Carpenter's hands securing wood decking boards with a driver.",
+    imageAlt: "New stone-look paver patio along the back of a large white home.",
   },
 ];
 

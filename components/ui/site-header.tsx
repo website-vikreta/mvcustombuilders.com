@@ -38,7 +38,7 @@ const DROPDOWN_SLUGS = [
   "bathroom-renovation",
   "basement-finishing",
   "room-additions",
-  "exterior-historic-restoration",
+  "exterior-renovation",
 ];
 const SERVICES = DROPDOWN_SLUGS.map((slug) => {
   const service = getService(slug);

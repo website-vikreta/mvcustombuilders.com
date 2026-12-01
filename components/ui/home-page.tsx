@@ -24,16 +24,16 @@ import TestimonialCarousel from "@/components/ui/testimonial-carousel";
 import { CREDENTIAL_LOGOS } from "@/lib/credential-logos";
 
 const TRUST_BADGES = [
-  { label: "DCA Licensed", logo: CREDENTIAL_LOGOS.dca },
-  { label: "SBE Approved", logo: CREDENTIAL_LOGOS.sbe },
-  { label: "OSHA Certified", logo: CREDENTIAL_LOGOS.osha },
-  { label: "Fully Insured", logo: null },
+  "DCA Licensed",
+  "SBE Approved",
+  "OSHA Certified",
+  "Fully Insured",
 ];
 
 const HERO_HIGHLIGHTS = [
   { step: "01", title: "Whole-home renovation" },
   { step: "02", title: "Kitchens & baths" },
-  { step: "03", title: "Historic restoration" },
+  { step: "03", title: "Concrete & Driveways" },
 ];
 
 const SERVICES = [
@@ -74,14 +74,30 @@ const SERVICES = [
   },
   {
     step: "06",
-    slug: "exterior-historic-restoration",
-    title: "Exterior & Historic Restoration",
+    slug: "exterior-renovation",
+    title: "Exterior Renovation",
     description:
-      "Masonry, siding, decking, and concrete. We work with the original materials rather than covering them up.",
+      "Porches, entry stairs, masonry, walkways, and driveways, rebuilt to take the weather.",
   },
 ];
 
 const PORTFOLIO_PROJECTS = [
+  {
+    tag: "Kitchen & bath",
+    title: "Kitchen & Bathroom Remodel",
+    description:
+      "A white kitchen with a wood-front island and quartz counters, plus marble-look tile baths with frameless glass showers and lit mirrors.",
+    image: "/images/portfolio/kitchen-bath-remodel.webp",
+    alt: "Finished bathroom with marble-look tile, a frameless glass shower, and a lit mirror.",
+  },
+  {
+    tag: "New construction",
+    title: "New Home & Driveway",
+    description:
+      "A two-story home finished in blue siding with a covered front entry, a new asphalt driveway, and a detached garage at the back.",
+    image: "/images/portfolio/new-home-driveway.webp",
+    alt: "Blue two-story house with a freshly paved asphalt driveway leading to a garage.",
+  },
   {
     tag: "Commercial renovation",
     title: "Commercial Interior Build-Out",
@@ -138,7 +154,7 @@ const PROCESS_STEPS = [
 const TESTIMONIALS = [
   {
     quote:
-      "MV Custom Builders restored our historic home in Belleville without losing what made it special. Their attention to structural integrity and finish work is unmatched.",
+      "MV Custom Builders renovated our home in Belleville from the framing up. Their attention to structural integrity and finish work is unmatched.",
     name: "Robert & Maria S.",
     location: "Belleville, NJ",
   },
@@ -222,9 +238,9 @@ export const FAQ_ITEMS = [
       "It depends on the scope: a bathroom runs weeks, a whole-home renovation runs months. We give you a real timeline after the walkthrough, before you sign anything, not a guess up front.",
   },
   {
-    question: "Do you work on older or historic homes specifically?",
+    question: "Do you take on commercial work too?",
     answer:
-      "That's most of what we do. Old framing, original masonry, and non-standard dimensions all change how a project gets planned, and we plan around what's actually there instead of forcing a modern layout onto it.",
+      "Yes. Alongside homes, we've built out salons, cafés, and retail suites, taking them from bare walls and an open ceiling to a finished space ready to open.",
   },
   {
     question: "Do I need to hire an architect myself?",
@@ -272,14 +288,13 @@ export default function HomePage() {
             data-reveal="text"
             className="mt-6 max-w-4xl text-4xl leading-[0.95] font-extrabold tracking-[-0.03em] text-white uppercase sm:text-6xl md:text-7xl"
           >
-            Your old home,
+            Exceptional Renovations,
             <br />
-            restored right.
+            Quality That Lasts.
           </h1>
           <p className="mt-8 max-w-xl text-base leading-relaxed text-neutral-300 md:text-lg">
-            We renovate old and historic houses across North and Central Jersey.
-            Structural work done properly. Finish work done by hand. Restored,
-            not replaced.
+            We specialize in interior and exterior renovations. No project is too
+            big or too small.
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -299,24 +314,13 @@ export default function HomePage() {
 
           <ul
             data-reveal="children"
-            className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3"
+            className="mt-10 flex flex-wrap gap-x-8 gap-y-3"
           >
-            {TRUST_BADGES.map(({ label, logo }) => (
+            {TRUST_BADGES.map((label) => (
               <li
                 key={label}
-                className="flex items-center gap-2 text-xs font-bold tracking-[0.1em] text-white/70 uppercase"
+                className="text-xs font-bold tracking-[0.1em] text-white/70 uppercase"
               >
-                {logo ? (
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center bg-white p-0.5">
-                    <Image
-                      src={logo}
-                      alt=""
-                      width={24}
-                      height={24}
-                      className="h-full w-full object-contain"
-                    />
-                  </span>
-                ) : null}
                 {label}
               </li>
             ))}
@@ -351,7 +355,7 @@ export default function HomePage() {
       <div className="pb-16 md:pb-24">
         <svg
           role="img"
-          aria-label="Restored."
+          aria-label="Renovated."
           viewBox="0 0 1700 300"
           preserveAspectRatio="none"
           className="h-[18vw] w-full cursor-default select-none"
@@ -368,7 +372,7 @@ export default function HomePage() {
             vectorEffect="non-scaling-stroke"
             className="font-sans text-[280px] font-extrabold uppercase"
           >
-            Restored.
+            Renovated.
           </text>
         </svg>
       </div>
@@ -395,18 +399,18 @@ export default function HomePage() {
                 className="flex h-full gap-6 border border-mvcb-line border-b-0 p-6 last:border-b md:p-8"
               >
                 {logo ? (
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center border border-mvcb-line bg-background p-2">
+                  <span className="flex h-16 w-16 shrink-0 items-center justify-center border border-mvcb-line bg-background p-1.5">
                     <Image
                       src={logo}
                       alt=""
-                      width={56}
-                      height={56}
+                      width={64}
+                      height={64}
                       className="h-full w-full object-contain"
                     />
                   </span>
                 ) : (
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center bg-mvcb-orange">
-                    <Icon className="h-6 w-6 text-white" aria-hidden="true" />
+                  <span className="flex h-16 w-16 shrink-0 items-center justify-center bg-mvcb-orange">
+                    <Icon className="h-7 w-7 text-white" aria-hidden="true" />
                   </span>
                 )}
                 <div>
@@ -428,7 +432,7 @@ export default function HomePage() {
         <SectionHeading
           eyebrow="from walkthrough to final coat"
           title="What we build"
-          intro="Six things we do, all of them on houses that were standing long before we showed up."
+          intro="The six jobs we get called for most, inside the house and out."
         />
 
         <ul data-reveal="children" className={CONTENT_GAP}>
@@ -465,7 +469,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="proof in every project"
             title="Case studies of work we've finished"
-            intro="Renovation and restoration jobs across North and Central Jersey. Photos are ours, not stock."
+            intro="Renovations, build-outs, and new construction across North and Central Jersey. Photos are ours, not stock."
           />
           <div data-reveal className="shrink-0">
             <Action href="/portfolio" variant="secondary" withArrow>
@@ -540,7 +544,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="north & central jersey"
             title="Where we work"
-            intro="We're licensed for residential renovation and restoration across these New Jersey municipalities."
+            intro="We're licensed for residential and commercial renovation across these New Jersey municipalities."
           />
 
           <div className="flex flex-col gap-8">

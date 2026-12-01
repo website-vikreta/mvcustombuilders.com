@@ -95,10 +95,10 @@ export default function ServicesPage() {
         </div>
         <div className="relative mx-auto flex max-w-6xl flex-col px-8 py-20 sm:px-12 lg:px-16 md:py-28">
           <h1 className="text-4xl font-extrabold tracking-[-0.02em] uppercase text-white sm:text-5xl md:text-6xl">
-            Renovation &amp; Restoration Services
+            Renovation &amp; Construction Services
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-300">
-            Structural and finish work for old and historic homes across North
+            Structural and finish work for homes and businesses across North
             &amp; Central Jersey, built on code compliance, not shortcuts.
           </p>
         </div>

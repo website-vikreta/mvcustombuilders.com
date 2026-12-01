@@ -1,6 +1,7 @@
 # Design Guide — MV Custom Builders
 
-A construction company that renovates old homes and historic buildings. The
+A renovation contractor for homes and commercial spaces (no historic-restoration
+positioning, per the client). The
 site should feel like the work looks: sturdy, honest, precise, and lived-in —
 not a slick tech startup and not a cheap contractor flyer.
 
@@ -171,9 +172,9 @@ Rules of thumb:
 ## Voice
 
 Plain, confident, trade language — "built to last," "we don't cut
-corners," "restored, not replaced." Avoid marketing-agency jargon
+corners," "done once, done right." Avoid marketing-agency jargon
 ("synergy," "elevate your living experience"). Short sentences. Specific
-over vague (name the material, the era of the home, the actual scope) rather
+over vague (name the material, the room, the actual scope) rather
 than generic claims.
 
 ### Writing that doesn't read as machine-written

@@ -7,11 +7,11 @@ import TestimonialsPage from "@/components/ui/testimonials-page";
 export const metadata: Metadata = {
   title: "Testimonials | MV Custom Builders, Belleville NJ",
   description:
-    "What clients say about renovation and restoration work by MV Custom Builders across North & Central Jersey.",
+    "What clients say about renovation work by MV Custom Builders across North & Central Jersey.",
   openGraph: {
     title: "Testimonials | MV Custom Builders, Belleville NJ",
     description:
-      "What clients say about renovation and restoration work by MV Custom Builders.",
+      "What clients say about renovation work by MV Custom Builders.",
   },
 };
 

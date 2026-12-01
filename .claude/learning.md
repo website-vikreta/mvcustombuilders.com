@@ -616,3 +616,19 @@ here so the site stays uniform across pages and sessions.
   `components/ui/disclaimer-page.tsx`, `next.config.ts`, `components/ui/site-footer.tsx` (now
   three links, `flex-wrap` added to the bottom-bar link row since it holds more items).
 - Date: 2026-09-18
+
+### [Imagery] — real jobsite photos now fill the service cards
+- Rule: 13 of 15 `public/images/services/<slug>.webp` files are now real client photos (from
+  `public/images/portfolio/`), same `resize(1200, 900, {fit:"cover"}).webp({quality:82})`
+  pipeline. Still Unsplash stock: `electrical-plumbing-upgrades`, `interior-painting-drywall`
+  — swap them when matching jobsite photos arrive. Alt text describes what's in the frame.
+- Raw uploads stay untouched in `public/images/portfolio/`; only the processed WebP is
+  referenced from code.
+- Date: 2026-11-30
+
+### [Copy] — no historic-restoration positioning
+- Rule: client asked (2026-11-30) to drop every "historic / old home / restoration" claim.
+  The service is now `exterior-renovation` ("Exterior Renovation"); the old
+  `/services/exterior-historic-restoration` URL 308-redirects in `next.config.ts`. Ghost-type
+  divider on home reads "Renovated." Position as homes + commercial renovation instead.
+- Date: 2026-11-30

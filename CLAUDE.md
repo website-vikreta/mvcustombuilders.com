@@ -1,7 +1,8 @@
 # MV Custom Builders — Project Guide
 
-Marketing website for a construction company that specializes in **renovating
-old homes and historic buildings**. Next.js 16 (App Router) + Tailwind v4 +
+Marketing website for a renovation contractor doing **interior and exterior
+renovations for homes and commercial spaces**. The client does not want any
+historic-restoration positioning on the site. Next.js 16 (App Router) + Tailwind v4 +
 shadcn/ui (`radix-nova` style). Eight live routes: `/`, `/about`,
 `/services`, `/portfolio`, `/testimonials`, `/certifications`, `/contact`,
 `/legal`.

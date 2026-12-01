@@ -94,8 +94,9 @@ export default function AboutPage() {
             About MV Custom Builders
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-300">
-            We&apos;ve restored old and historic homes across North &amp;
-            Central Jersey since 2022. Real structural work, not a surface fix.
+            Interior and exterior renovations across North &amp; Central
+            Jersey since 2022, for homes and businesses. Real structural work,
+            not a surface fix.
           </p>
         </div>
       </section>
@@ -117,14 +118,14 @@ export default function AboutPage() {
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
               MV Custom Builders LLC was founded on April 14, 2022, with one
-              focus: real structural craftsmanship for old and historic homes
+              focus: solid structural work and clean finishes on every job
               across North and Central Jersey.
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              We handle everything from foundation repair and structural framing
-              to finish carpentry, always working around what&apos;s original
-              instead of tearing it out. A hundred-year-old house deserves a
-              crew that understands why it was built the way it was.
+              We handle everything from foundations and framing to kitchens,
+              baths, and commercial build-outs. No project is too big or too
+              small, and the same crew sees it through from the first
+              walkthrough to the final coat.
             </p>
           </div>
         </div>
@@ -188,7 +189,7 @@ export default function AboutPage() {
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
               We bridge the gap between a design plan and the real structural
-              condition of an old house.
+              condition of the building.
             </p>
           </div>
 
@@ -220,7 +221,7 @@ export default function AboutPage() {
           className="mx-auto flex max-w-6xl flex-col bg-mvcb-black px-8 py-12 sm:px-12 md:px-16 md:py-20"
         >
           <h2 className="text-3xl font-extrabold tracking-[-0.02em] uppercase text-white md:text-5xl">
-            Ready to Start Your Restoration?
+            Ready to Start Your Renovation?
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-400">
             Tell us about your home and what needs fixing. We&apos;ll walk the

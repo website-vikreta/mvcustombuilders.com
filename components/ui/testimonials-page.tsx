@@ -6,7 +6,7 @@ import ScrollRevealInit from "@/components/ui/scroll-reveal-init";
 const TESTIMONIALS = [
   {
     quote:
-      "MV Custom Builders restored our historic home in Belleville without losing what made it special. Their attention to structural integrity and finish work is unmatched.",
+      "MV Custom Builders renovated our home in Belleville from the framing up. Their attention to structural integrity and finish work is unmatched.",
     name: "Robert & Maria S.",
     location: "Belleville, NJ",
     tag: "Whole-Home Renovation",
@@ -61,7 +61,7 @@ export default function TestimonialsPage() {
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-300">
             See what our clients say about working with MV Custom Builders on
-            renovation and restoration projects across New Jersey.
+            renovation projects across New Jersey.
           </p>
         </div>
       </section>

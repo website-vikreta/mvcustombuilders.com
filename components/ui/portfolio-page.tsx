@@ -97,7 +97,7 @@ const PROJECTS = [
     beforeAlt:
       "Side entry with siding stripped to the house wrap and a cracked concrete stoop.",
     afterAlt:
-      "The same side entry with a new wood stair, white vinyl railing, and siding restored.",
+      "The same side entry with a new wood stair, white vinyl railing, and the siding closed back up.",
   },
   {
     title: "Front Porch & Paver Walkway",

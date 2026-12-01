@@ -7,11 +7,11 @@ import SiteHeader from "@/components/ui/site-header";
 export const metadata: Metadata = {
   title: "About Us | MV Custom Builders, Belleville NJ",
   description:
-    "Founded in 2022, MV Custom Builders restores old and historic homes across North & Central Jersey. Licensed, insured, and 280+ projects completed.",
+    "Founded in 2022, MV Custom Builders renovates homes and commercial spaces across North & Central Jersey. Licensed, insured, and 280+ projects completed.",
   openGraph: {
     title: "About Us | MV Custom Builders, Belleville NJ",
     description:
-      "Founded in 2022, MV Custom Builders restores old and historic homes across North & Central Jersey.",
+      "Founded in 2022, MV Custom Builders renovates homes and commercial spaces across North & Central Jersey.",
   },
 };
 

@@ -11,7 +11,7 @@ const jakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: "MV Custom Builders",
-  description: "MV Custom Builders renovates old homes and historic buildings.",
+  description: "MV Custom Builders handles interior and exterior renovations for homes and businesses in New Jersey.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

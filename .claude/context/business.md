@@ -2,8 +2,10 @@
 
 ## Company
 **Name:** MV Custom Builders
-**What we do:** A construction company that specializes in **renovating old homes and
-historic buildings** — restoration and renovation work, not new-build tract housing.
+**What we do:** A general renovation contractor — **interior and exterior renovations for homes and
+commercial spaces**, "no project too big or too small." **Client direction (2026-11-30): no
+historic-restoration positioning anywhere on the site** — don't describe the company as
+restoring old or historic homes.
 **Site stage:** Coming-soon page live today (`app/page.tsx` → `UnderConstructionBlock`).
 The full marketing site has not been built yet.
 
@@ -18,7 +20,8 @@ The full marketing site has not been built yet.
   licensed & insured.
 - 280+ projects completed as of this reference.
 - Service lines: whole-home renovation, kitchen remodeling, bathroom renovation, basement
-  finishing, room additions, exterior & historic restoration (masonry/siding/decking).
+  finishing, room additions, exterior renovation (porches/stairs/masonry/concrete/driveways), plus
+  commercial build-outs (salon, café, retail).
 - Instagram handle given as @MV_Custom_Builders — **not yet verified real**, confirm before
   the footer/social link ships to production.
 - Portfolio project names/testimonials from the reference (Belleville, Clifton, Montclair
@@ -38,8 +41,6 @@ there's real content (photography, project history, service details) to build fr
 scaffold those pages speculatively; build them when there's real content to put on them.
 
 ## Competitive Position (working assumption, not confirmed)
-Historic and older-home renovation is a specialist niche distinct from general contracting or
-new-build construction — clients are choosing a builder who understands original materials,
-period-appropriate methods, and structural quirks specific to old buildings, not just anyone
-with a contractor's license. Confirm this framing with the client rather than treating it as
-settled.
+The historic/older-home niche framing was rejected by the client on 2026-11-30. Position as a
+licensed, verifiable renovation contractor for homes and businesses: one crew, structural work
+done right, clean finishes.

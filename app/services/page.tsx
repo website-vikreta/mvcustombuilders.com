@@ -7,11 +7,11 @@ import SiteHeader from "@/components/ui/site-header";
 export const metadata: Metadata = {
   title: "Services | MV Custom Builders, Belleville NJ",
   description:
-    "Whole-home renovation, kitchen and bathroom remodeling, basement finishing, room additions, and historic exterior restoration across North & Central Jersey.",
+    "Whole-home renovation, kitchen and bathroom remodeling, basement finishing, room additions, and exterior renovation across North & Central Jersey.",
   openGraph: {
     title: "Services | MV Custom Builders, Belleville NJ",
     description:
-      "Whole-home renovation, kitchen and bathroom remodeling, basement finishing, room additions, and historic exterior restoration.",
+      "Whole-home renovation, kitchen and bathroom remodeling, basement finishing, room additions, and exterior renovation.",
   },
 };
 

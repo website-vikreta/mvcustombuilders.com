@@ -5,13 +5,13 @@ import SiteFooter from "@/components/ui/site-footer";
 import SiteHeader from "@/components/ui/site-header";
 
 export const metadata: Metadata = {
-  title: "MV Custom Builders | Historic Home Renovation, Belleville NJ",
+  title: "MV Custom Builders | Home & Commercial Renovation, Belleville NJ",
   description:
-    "Licensed renovation and restoration builders serving North & Central Jersey since 2022. Kitchen, bath, additions, and whole-home renovation for old and historic homes.",
+    "Licensed renovation contractor serving North & Central Jersey since 2022. Kitchens, baths, basements, additions, exteriors, and commercial build-outs.",
   openGraph: {
-    title: "MV Custom Builders | Historic Home Renovation, Belleville NJ",
+    title: "MV Custom Builders | Home & Commercial Renovation, Belleville NJ",
     description:
-      "Licensed renovation and restoration builders serving North & Central Jersey since 2022.",
+      "Licensed renovation contractor serving North & Central Jersey since 2022.",
   },
 };
 
