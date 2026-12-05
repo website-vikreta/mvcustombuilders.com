@@ -49,7 +49,14 @@ export default function BeforeAfterSlider({
       }}
       className={`relative aspect-[4/3] w-full cursor-ew-resize overflow-hidden select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mvcb-orange ${className}`}
     >
-      <Image src={beforeSrc} alt={beforeAlt} fill className="object-cover" />
+      <Image
+        src={beforeSrc}
+        alt={beforeAlt}
+        fill
+        quality={90}
+        sizes="(min-width: 768px) 768px, 100vw"
+        className="object-cover"
+      />
       <span className="absolute bottom-4 left-4  bg-mvcb-black/70 px-3 py-1 text-xs font-semibold tracking-wide text-white uppercase">
         Before
       </span>
@@ -58,7 +65,14 @@ export default function BeforeAfterSlider({
         className="absolute inset-0 overflow-hidden transition-[clip-path] duration-100 ease-out"
         style={{ clipPath: `inset(0 ${100 - value}% 0 0)` }}
       >
-        <Image src={afterSrc} alt={afterAlt} fill className="object-cover" />
+        <Image
+          src={afterSrc}
+          alt={afterAlt}
+          fill
+          quality={90}
+          sizes="(min-width: 768px) 768px, 100vw"
+          className="object-cover"
+        />
         <span className="absolute right-4 bottom-4  bg-mvcb-orange px-3 py-1 text-xs font-semibold tracking-wide text-mvcb-black uppercase">
           After
         </span>

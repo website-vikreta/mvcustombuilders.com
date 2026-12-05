@@ -83,44 +83,52 @@ const SERVICES = [
 
 const PORTFOLIO_PROJECTS = [
   {
-    tag: "Kitchen & bath",
-    title: "Kitchen & Bathroom Remodel",
+    tag: "Kitchen remodel",
+    title: "White Kitchen With Quartz Island",
     description:
-      "A white kitchen with a wood-front island and quartz counters, plus marble-look tile baths with frameless glass showers and lit mirrors.",
-    image: "/images/portfolio/kitchen-bath-remodel.webp",
-    alt: "Finished bathroom with marble-look tile, a frameless glass shower, and a lit mirror.",
+      "White cabinetry to the ceiling, a farmhouse sink, a professional range under a custom hood, and a large quartz island.",
+    image: "/images/projects/kitchen-island-hood.webp",
+    alt: "Renovated white kitchen with a quartz island, farmhouse sink, and custom range hood.",
   },
   {
-    tag: "New construction",
-    title: "New Home & Driveway",
+    tag: "Bathroom renovation",
+    title: "Marble-Look Bath With Soaking Tub",
     description:
-      "A two-story home finished in blue siding with a covered front entry, a new asphalt driveway, and a detached garage at the back.",
-    image: "/images/portfolio/new-home-driveway.webp",
-    alt: "Blue two-story house with a freshly paved asphalt driveway leading to a garage.",
+      "Large-format polished tile from floor to ceiling, a tiled shower niche, crown molding, and a white quartz vanity.",
+    image: "/images/projects/bath-marble-tub.webp",
+    alt: "Bathroom with polished marble-look tile walls, a tiled niche, a bathtub, and a white vanity.",
   },
   {
-    tag: "Commercial renovation",
-    title: "Commercial Interior Build-Out",
+    tag: "Bathroom renovation",
+    title: "Lit-Mirror Bath With Walk-In Shower",
     description:
-      "A gutted commercial space taken down to the studs and rebuilt into a finished salon. Framing, electrical, lighting, and flooring in one pass.",
-    image: "/images/portfolio/IMG_5682.PNG",
-    alt: "Finished salon interior with styling mirrors, ambient lighting, and new flooring.",
+      "Porcelain tile, a built-in shower seat, an LED mirror, and a white vanity with deep storage drawers.",
+    image: "/images/projects/bath-lit-mirror-tan.webp",
+    alt: "Bathroom with a white vanity, backlit mirror, window, and a tiled walk-in shower with a bench.",
   },
   {
-    tag: "Exterior & roofing",
-    title: "Exterior Renovation & Roof Replacement",
+    tag: "Kitchen remodel",
+    title: "Open Kitchen With Granite Island",
     description:
-      "Roof deck replacement and full re-siding on a two-story home. Structural work first, finish work last.",
-    image: "/images/portfolio/IMG_5669.PNG",
-    alt: "Two-story house exterior with new siding, mid-renovation.",
+      "White high-gloss cabinets, a granite-topped island, integrated appliances, and polished marble-look tile underfoot.",
+    image: "/images/projects/kitchen-marble-floor.webp",
+    alt: "Open kitchen with white cabinets, a granite island, and a polished marble-look tile floor.",
   },
   {
-    tag: "Outdoor living",
-    title: "Patio & Pool Surround Renovation",
+    tag: "Decks & patios",
+    title: "Composite Deck With Landscaped Steps",
     description:
-      "Rebuilt outdoor living space with a new patio and pool surround, tied into the home's existing footprint.",
-    image: "/images/portfolio/IMG_5665.PNG",
-    alt: "Home exterior with a renovated patio and in-ground pool.",
+      "A composite deck with a wide stair and mixed railing, set into new planting beds and stepping stones.",
+    image: "/images/projects/deck-landscaped-steps.webp",
+    alt: "Composite deck with a wide stair, white and black railing, and landscaped beds.",
+  },
+  {
+    tag: "Decks & patios",
+    title: "Outdoor Kitchen On A Paver Patio",
+    description:
+      "A built-in grill and granite counter on a paver patio, tied into the back of the house.",
+    image: "/images/projects/outdoor-kitchen-patio.webp",
+    alt: "Outdoor kitchen with a built-in grill and granite counter on a paver patio beside a brick house.",
   },
 ];
 
@@ -207,7 +215,7 @@ const COVERAGE = [
   {
     region: "North Jersey",
     towns:
-      "Belleville, Newark, Clifton, Montclair, Nutley, Bloomfield, Wayne, Paramus, Hackensack, Paterson, Fort Lee",
+      "Clifton, Montclair, Nutley, Wayne, Paramus, Cedar Grove, Rutherford, Fair Lawn, plus more!",
   },
   {
     region: "Central Jersey",
@@ -230,7 +238,7 @@ export const FAQ_ITEMS = [
   {
     question: "What areas do you work in?",
     answer:
-      "North and Central Jersey, in more than 20 towns including Belleville, Newark, Clifton, Montclair, Nutley, and Bloomfield. If you're not sure we cover your address, ask when you request a quote.",
+      "North and Central Jersey, in towns including Clifton, Montclair, Nutley, Wayne, Paramus, Cedar Grove, Rutherford, and Fair Lawn. If you're not sure we cover your address, ask when you request a quote.",
   },
   {
     question: "How long does a renovation take?",
@@ -275,6 +283,7 @@ export default function HomePage() {
               alt=""
               fill
               priority
+              quality={90}
               sizes="100vw"
               className="object-cover"
             />
@@ -283,7 +292,7 @@ export default function HomePage() {
         </div>
 
         <div className={`relative w-full ${CONTAINER} pt-32 pb-0 md:pt-40`}>
-          <Eyebrow tone="dark">belleville, nj &middot; since 2022</Eyebrow>
+          <Eyebrow tone="dark">Serving NJ - Since 2022</Eyebrow>
           <h1
             data-reveal="text"
             className="mt-6 max-w-4xl text-4xl leading-[0.95] font-extrabold tracking-[-0.03em] text-white uppercase sm:text-6xl md:text-7xl"
@@ -542,7 +551,7 @@ export default function HomePage() {
       <Section>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
           <SectionHeading
-            eyebrow="north & central jersey"
+            eyebrow="North & Central Jersey"
             title="Where we work"
             intro="We're licensed for residential and commercial renovation across these New Jersey municipalities."
           />

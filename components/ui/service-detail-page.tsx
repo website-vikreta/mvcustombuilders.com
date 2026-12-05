@@ -4,6 +4,7 @@ import { ArrowLeft, Check2 } from "react-bootstrap-icons";
 
 import Action from "@/components/ui/action";
 import ScrollRevealInit from "@/components/ui/scroll-reveal-init";
+import { SectionHeading } from "@/components/ui/section";
 import type { Service } from "@/lib/services";
 
 export default function ServiceDetailPage({ service }: { service: Service }) {
@@ -19,6 +20,8 @@ export default function ServiceDetailPage({ service }: { service: Service }) {
             alt=""
             fill
             priority
+            quality={90}
+            sizes="100vw"
             className="object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-mvcb-black/70" />
@@ -54,6 +57,8 @@ export default function ServiceDetailPage({ service }: { service: Service }) {
               src={service.image}
               alt={service.imageAlt}
               fill
+              quality={90}
+              sizes="(min-width: 1152px) 1088px, 100vw"
               className="object-cover"
             />
           </div>
@@ -90,6 +95,38 @@ export default function ServiceDetailPage({ service }: { service: Service }) {
         </div>
       </section>
 
+      {/* OUR WORK — real job photos at their natural aspect ratio, never cropped */}
+      {service.gallery.length > 0 ? (
+        <section className="py-10 md:py-16">
+          <div className="mx-auto flex max-w-6xl flex-col px-6 sm:px-8">
+            <SectionHeading
+              eyebrow="photos from our own jobs"
+              title="Our Work"
+              intro="Finished rooms and work in progress. Every photo here is from a job we ran, not stock."
+            />
+            <ul className="mt-10 columns-1 gap-4 sm:columns-2">
+              {service.gallery.map((photo) => (
+                <li
+                  key={photo.src}
+                  data-reveal="mask"
+                  className="mb-4 break-inside-avoid"
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
+                    quality={90}
+                    sizes="(min-width: 1152px) 536px, (min-width: 640px) 50vw, 100vw"
+                    className="h-auto w-full"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
       {/* FINAL CTA */}
       <section className="py-10 md:py-16">
         <div
@@ -97,7 +134,7 @@ export default function ServiceDetailPage({ service }: { service: Service }) {
           className="mx-auto flex max-w-6xl flex-col bg-mvcb-black px-8 py-12 sm:px-12 md:px-16 md:py-20"
         >
           <h2 className="text-3xl font-extrabold tracking-[-0.02em] text-white uppercase md:text-5xl">
-            Ready to Start Your {service.title} Project?
+            Planning a {service.title} Project?
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-400">
             Tell us the scope of the work and we&apos;ll walk you through
