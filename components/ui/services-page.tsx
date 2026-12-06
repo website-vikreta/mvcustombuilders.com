@@ -89,6 +89,8 @@ export default function ServicesPage() {
             alt=""
             fill
             priority
+            quality={90}
+            sizes="100vw"
             className="object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-mvcb-black/70" />
@@ -99,7 +101,7 @@ export default function ServicesPage() {
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-300">
             Structural and finish work for homes and businesses across North
-            &amp; Central Jersey, built on code compliance, not shortcuts.
+            &amp; Central Jersey, built to code.
           </p>
         </div>
       </section>
@@ -189,6 +191,8 @@ export default function ServicesPage() {
                       src={service.image}
                       alt={service.imageAlt}
                       fill
+                      quality={90}
+                      sizes="(min-width: 1152px) 368px, (min-width: 640px) 50vw, 100vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
@@ -232,7 +236,7 @@ export default function ServicesPage() {
               className="h-4 w-4 shrink-0 text-mvcb-orange"
               aria-hidden="true"
             />
-            Proudly serving North Jersey and Central Jersey
+            Serving North and Central Jersey
           </div>
           <p className="text-sm text-muted-foreground">
             Office: 31 Bridge St, Belleville, NJ 07109

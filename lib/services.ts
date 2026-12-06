@@ -4,6 +4,8 @@
  * from this list instead of keeping their own copies in sync by hand.
  */
 
+import { PHOTOS, type Photo } from "@/lib/project-photos";
+
 export type ServiceCategory = "Structural" | "Interior" | "Exterior";
 
 export type Service = {
@@ -20,6 +22,8 @@ export type Service = {
   included: string[];
   image: string;
   imageAlt: string;
+  /** Real job photos shown in the "Our work" gallery on the subpage. */
+  gallery: Photo[];
 };
 
 export const SERVICES: Service[] = [
@@ -28,7 +32,7 @@ export const SERVICES: Service[] = [
     title: "Whole-Home Renovation",
     category: "Structural",
     description:
-      "Full structural renovations and gut rebuilds. Planning, permitting, framing, and finish work that keeps what's worth keeping instead of tearing it all out.",
+      "Full structural renovations and gut rebuilds, from planning and permits through framing and finish work. We keep what's still sound and replace what isn't.",
     eyebrow: "one crew, one plan, the whole house",
     intro:
       "A whole-home renovation touches everything: framing, systems, and finishes, planned as one job instead of a string of separate contractors. We start with what the structure can actually support, then work backward to a scope and a schedule you can hold us to.",
@@ -42,6 +46,16 @@ export const SERVICES: Service[] = [
     image: "/images/services/whole-home-renovation.webp",
     imageAlt:
       "Open-plan kitchen and living space with a white staircase, finished after a full renovation.",
+    gallery: [
+      PHOTOS.kitchenDemoInProgress,
+      PHOTOS.kitchenStaircaseOpen,
+      PHOTOS.kitchenWoodIsland,
+      PHOTOS.bathMarbleGlassShower,
+      PHOTOS.basementFinished,
+      PHOTOS.newBuildBefore,
+      PHOTOS.newBuildAfter,
+      PHOTOS.newHomeDrivewayWide,
+    ],
   },
   {
     slug: "kitchen-remodeling",
@@ -59,17 +73,25 @@ export const SERVICES: Service[] = [
       "Integrated appliance installation",
       "Tile, lighting, and hardware selection",
     ],
-    image: "/images/services/kitchen-remodeling.webp",
+    image: "/images/projects/kitchen-island-hood.webp",
     imageAlt:
-      "Finished white kitchen with a wood-front island, quartz counters, and pendant lights.",
+      "Finished white kitchen with a quartz island, farmhouse sink, and custom range hood.",
+    gallery: [
+      PHOTOS.kitchenGraniteIsland,
+      PHOTOS.kitchenMarbleFloor,
+      PHOTOS.kitchenWoodIsland,
+      PHOTOS.kitchenStaircaseOpen,
+      PHOTOS.kitchenDemoInProgress,
+      PHOTOS.outdoorKitchenPatio,
+    ],
   },
   {
     slug: "bathroom-renovation",
     title: "Bathroom Renovation",
     category: "Interior",
     description:
-      "Custom tile work, glass walk-in enclosures, heated floors, and top-tier plumbing fixtures, fitted into the footprint you already have.",
-    eyebrow: "small footprint, no wasted inch",
+      "Custom tile, glass walk-in showers, heated floors, and new plumbing fixtures, fitted into the space you already have.",
+    eyebrow: "every inch of a small room put to use",
     intro:
       "Most bathrooms don't give you a clean rectangle to work with. We plan around the plumbing stack and the framing that's actually there, then fit a walk-in shower, real storage, and floor heat into the space without a full addition.",
     included: [
@@ -79,19 +101,33 @@ export const SERVICES: Service[] = [
       "Plumbing fixture upgrades",
       "Waterproofing and ventilation done to code",
     ],
-    image: "/images/services/bathroom-renovation.webp",
+    image: "/images/projects/bath-lit-mirror-tan.webp",
     imageAlt:
-      "Finished bathroom with a frameless glass shower, lit mirror, and matte black fixtures.",
+      "Finished bathroom with a white vanity, backlit mirror, and a tiled walk-in shower.",
+    gallery: [
+      PHOTOS.bathMarbleTub,
+      PHOTOS.bathMarbleVanity,
+      PHOTOS.bathBlueTileWall,
+      PHOTOS.bathLedVanity,
+      PHOTOS.bathWalkInShower,
+      PHOTOS.showerGrayTile,
+      PHOTOS.bathMarbleGlassShower,
+      PHOTOS.bathGlassShower,
+      PHOTOS.bathBlackMarbleShower,
+      PHOTOS.bathBlackFixturesTub,
+      PHOTOS.bathCornerTub,
+      PHOTOS.bathVanitySconces,
+    ],
   },
   {
     slug: "basement-finishing",
     title: "Basement Finishing",
     category: "Interior",
     description:
-      "Media rooms, home gyms, and added suites finished with proper egress and moisture barriers, built to code from the ground up.",
+      "Media rooms, home gyms, and guest suites, with proper egress and a moisture barrier in place before any finishes go on.",
     eyebrow: "the square footage you're already paying for",
     intro:
-      "An unfinished basement is space you already own. We finish it with proper egress, a moisture barrier, and framing that accounts for the ductwork and posts already down there, instead of treating the room as a blank slate.",
+      "An unfinished basement is space you already own. We finish it with proper egress, a moisture barrier, and framing worked around the ductwork and posts already down there.",
     included: [
       "Egress windows where code requires them",
       "Moisture barriers and subfloor systems",
@@ -102,16 +138,19 @@ export const SERVICES: Service[] = [
     image: "/images/services/basement-finishing.webp",
     imageAlt:
       "Finished basement with a poured epoxy floor, recessed lighting, and white walls.",
+    gallery: [
+      PHOTOS.basementFinished,
+    ],
   },
   {
     slug: "room-additions",
     title: "Room Additions",
     category: "Structural",
     description:
-      "Second-story pop-tops, sunrooms, and wing expansions built to match your home's existing roofline and framing, not bolted on as an afterthought.",
-    eyebrow: "framed to match the roofline, not bolted on",
+      "Second-story additions, sunrooms, and wing expansions, framed to match the roofline and framing your house already has.",
+    eyebrow: "framed to match the house you already have",
     intro:
-      "A second story or a sunroom only reads as part of the house if the framing, pitch, and siding lines actually match what's already there. We survey the existing structure first and design the addition to tie into it, not sit next to it.",
+      "A second story or a sunroom only reads as part of the house if the framing, pitch, and siding lines actually match what's already there. We survey the existing structure first, then design the addition to tie into it.",
     included: [
       "Second-story pop-tops",
       "Sunrooms and wing expansions",
@@ -122,6 +161,14 @@ export const SERVICES: Service[] = [
     image: "/images/services/room-additions.webp",
     imageAlt:
       "New addition framed and sheathed onto the side of an existing house in winter.",
+    gallery: [
+      PHOTOS.additionBefore,
+      PHOTOS.additionAfter,
+      PHOTOS.additionFramingWinter,
+      PHOTOS.navyHouseSideInProgress,
+      PHOTOS.navyHouseRear,
+      PHOTOS.roofTearoffHouse,
+    ],
   },
   {
     slug: "exterior-renovation",
@@ -139,16 +186,26 @@ export const SERVICES: Service[] = [
       "Concrete, paver walkways, and driveways",
       "Grading and drainage away from the house",
     ],
-    image: "/images/services/exterior-renovation.webp",
+    image: "/images/projects/front-steps-after.webp",
     imageAlt:
-      "Two-story home with a renovated front porch, white railings, and a paver walkway.",
+      "Home exterior with new stone-veneer steps, white railing, and refreshed vinyl siding.",
+    gallery: [
+      PHOTOS.frontStepsDuring,
+      PHOTOS.timberPorchEntry,
+      PHOTOS.porchHouseFront,
+      PHOTOS.frontPorchWalkway,
+      PHOTOS.sideEntryStairs,
+      PHOTOS.capeHouseLandscape,
+      PHOTOS.garageBuild,
+      PHOTOS.navyHouseAddition,
+    ],
   },
   {
     slug: "framing-structural-repair",
     title: "Framing & Structural Repair",
     category: "Structural",
     description:
-      "Sistered joists, load-bearing wall corrections, and beam replacement for homes settling or showing real structural wear, not just cosmetic sag.",
+      "Sistered joists, load-bearing wall corrections, and beam replacement for houses that are settling or showing structural wear.",
     eyebrow: "fix the frame, not the symptom",
     intro:
       "A sagging floor or a cracked wall usually points to a framing problem underneath the finish. We open up the area, sister the joists or correct the load path, and close it back up so the same crack doesn't come back next year.",
@@ -162,16 +219,24 @@ export const SERVICES: Service[] = [
     image: "/images/services/framing-structural-repair.webp",
     imageAlt:
       "Room opened to the studs mid-renovation, with a crew member working at the window.",
+    gallery: [
+      PHOTOS.additionFramingWinter,
+      PHOTOS.newBuildBefore,
+      PHOTOS.roofTearoffHouse,
+      PHOTOS.kitchenDemoInProgress,
+      PHOTOS.commercialBuildoutInProgress,
+      PHOTOS.garageBuild,
+    ],
   },
   {
     slug: "foundation-masonry-repair",
     title: "Foundation & Masonry Repair",
     category: "Structural",
     description:
-      "Crack injection, underpinning, and repointing on brick and stone foundations, addressed at the source instead of patched over.",
+      "Crack injection, underpinning, and repointing on brick and stone foundations. We find out why it cracked before we fix it.",
     eyebrow: "the part of the house you don't see",
     intro:
-      "Foundation cracks and failing repointing get worse every season they're left alone. We address the actual source, whether that's water intrusion, settling, or old mortar, instead of patching the visible crack and calling it done.",
+      "Foundation cracks and failing repointing get worse every season they're left alone. We track down the cause, whether that's water, settling, or old mortar, and fix it along with the crack you can see.",
     included: [
       "Crack injection and structural sealing",
       "Underpinning for settling foundations",
@@ -182,16 +247,22 @@ export const SERVICES: Service[] = [
     image: "/images/services/foundation-masonry-repair.webp",
     imageAlt:
       "Footing forms with rebar set in an excavated trench beside a house.",
+    gallery: [
+      PHOTOS.patioFormingExcavation,
+      PHOTOS.frontStepsDuring,
+      PHOTOS.frontStepsAfter,
+      PHOTOS.porchSlateTile,
+    ],
   },
   {
     slug: "electrical-plumbing-upgrades",
     title: "Electrical & Plumbing Upgrades",
     category: "Structural",
     description:
-      "Panel upgrades, rewiring, and repiping brought up to current code, planned around the renovation instead of bolted on after the fact.",
+      "Panel upgrades, rewiring, and repiping brought up to current code, planned as part of the renovation.",
     eyebrow: "code-current systems, planned with the renovation",
     intro:
-      "Old wiring and old pipe don't get safer with age. We upgrade panels, rewire rooms, and repipe as part of the renovation plan instead of as an afterthought squeezed in after the walls are already closed.",
+      "Old wiring and old pipe don't get safer with age. We upgrade panels, rewire rooms, and repipe while the walls are open, as part of the renovation plan.",
     included: [
       "Panel upgrades and service increases",
       "Room and whole-house rewiring",
@@ -199,8 +270,16 @@ export const SERVICES: Service[] = [
       "Code-required GFCI and AFCI protection",
       "Coordination with your renovation timeline",
     ],
-    image: "/images/services/electrical-plumbing-upgrades.webp",
-    imageAlt: "Electrician in a hard hat working on an open electrical panel.",
+    image: "/images/projects/salon-wide.webp",
+    imageAlt:
+      "Finished salon with new lighting circuits, wired styling stations, and backlit mirrors.",
+    gallery: [
+      PHOTOS.bathLedVanity,
+      PHOTOS.salonMirrors,
+      PHOTOS.cafeCounterFloor,
+      PHOTOS.basementFinished,
+      PHOTOS.kitchenIslandHood,
+    ],
   },
   {
     slug: "flooring-installation",
@@ -218,18 +297,28 @@ export const SERVICES: Service[] = [
       "Subfloor leveling and repair",
       "Transition and trim work between rooms",
     ],
-    image: "/images/services/flooring-installation.webp",
-    imageAlt: "Commercial floor where patterned cement tile meets gray plank flooring.",
+    image: "/images/projects/tile-feature-wall.webp",
+    imageAlt: "Large-format polished porcelain floor tile in a room with a stone-pattern feature wall.",
+    gallery: [
+      PHOTOS.kitchenMarbleFloor,
+      PHOTOS.cafeCounterFloor,
+      PHOTOS.cafeDining,
+      PHOTOS.salonFloor,
+      PHOTOS.salonWide,
+      PHOTOS.coveredLoggiaTile,
+      PHOTOS.basementFinished,
+      PHOTOS.bathCornerTub,
+    ],
   },
   {
     slug: "custom-cabinetry-millwork",
     title: "Custom Cabinetry & Millwork",
     category: "Interior",
     description:
-      "Built-in shelving, trim work, and cabinetry made to fit your room's actual dimensions, not stock sizes forced into the space.",
+      "Built-in shelving, trim work, and cabinetry made to your room's actual measurements.",
     eyebrow: "built to the room's real dimensions",
     intro:
-      "Stock cabinetry assumes a standard room, and real rooms rarely are one. We build shelving, built-ins, and trim to the actual dimensions of the space instead of forcing stock sizes into a gap they don't fit.",
+      "Stock cabinetry assumes a standard room, and real rooms rarely are one. We build shelving, built-ins, and trim to the measurements of the space itself.",
     included: [
       "Built-in shelving and window seats",
       "Custom kitchen and bath cabinetry",
@@ -237,16 +326,24 @@ export const SERVICES: Service[] = [
       "Closet and pantry systems",
       "Finish carpentry matched to existing millwork",
     ],
-    image: "/images/services/custom-cabinetry-millwork.webp",
-    imageAlt: "Wood-front double vanity with a quartz top in a finished bathroom.",
+    image: "/images/projects/kitchen-granite-island.webp",
+    imageAlt: "White high-gloss kitchen cabinetry with an integrated fridge and a granite island.",
+    gallery: [
+      PHOTOS.kitchenIslandHood,
+      PHOTOS.kitchenWoodIsland,
+      PHOTOS.bathBlackMarbleShower,
+      PHOTOS.bathLedVanity,
+      PHOTOS.bathVanitySconces,
+      PHOTOS.salonMirrors,
+    ],
   },
   {
     slug: "interior-painting-drywall",
     title: "Interior Painting & Drywall",
     category: "Interior",
     description:
-      "Skim-coated walls, patched plaster, and finish painting that hides repairs instead of drawing attention to where old and new meet.",
-    eyebrow: "the wall disappears, not the repair",
+      "Skim-coated walls, patched plaster, and finish painting, done so you can't tell where the repair was.",
+    eyebrow: "you shouldn't be able to find the patch",
     intro:
       "A patch that's visible under the paint is a patch done wrong. We skim-coat and finish walls so the repaired section blends into the wall around it instead of standing out every time the light hits it.",
     included: [
@@ -256,8 +353,16 @@ export const SERVICES: Service[] = [
       "Trim and ceiling painting",
       "Surface prep before every coat",
     ],
-    image: "/images/services/interior-painting-drywall.webp",
-    imageAlt: "Painter rolling fresh yellow paint onto an interior wall.",
+    image: "/images/projects/kitchen-staircase-open.webp",
+    imageAlt:
+      "Open kitchen and staircase with new drywall and fresh white paint throughout.",
+    gallery: [
+      PHOTOS.commercialDemisingWall,
+      PHOTOS.commercialBuildoutInProgress,
+      PHOTOS.salonFloor,
+      PHOTOS.basementFinished,
+      PHOTOS.restroomPatternedTile,
+    ],
   },
   {
     slug: "roof-replacement-repair",
@@ -267,7 +372,7 @@ export const SERVICES: Service[] = [
       "Full tear-offs and repairs on asphalt, slate, and flat roofing, with proper flashing and ventilation so the deck underneath lasts.",
     eyebrow: "the deck underneath matters as much as the shingles",
     intro:
-      "A roof fails from the deck up, not just the shingles down. We check the sheathing and flashing during tear-off and fix what's underneath before the new roofing goes on, so the replacement actually lasts.",
+      "Roofs often fail at the deck underneath, not only at the shingles. We check the sheathing and flashing during tear-off and fix what's underneath before the new roofing goes on, so the replacement actually lasts.",
     included: [
       "Full tear-offs on asphalt, slate, and flat roofing",
       "Deck repair and replacement where needed",
@@ -277,6 +382,12 @@ export const SERVICES: Service[] = [
     ],
     image: "/images/services/roof-replacement-repair.webp",
     imageAlt: "Two-story house with the roof opened up to the framing during a roof replacement.",
+    gallery: [
+      PHOTOS.roofTearoffHouse,
+      PHOTOS.navyHouseAddition,
+      PHOTOS.capeHouseLandscape,
+      PHOTOS.newBuildAfter,
+    ],
   },
   {
     slug: "siding-exterior-cladding",
@@ -296,13 +407,21 @@ export const SERVICES: Service[] = [
     ],
     image: "/images/services/siding-exterior-cladding.webp",
     imageAlt: "House with new navy siding installed and materials staged in the yard.",
+    gallery: [
+      PHOTOS.navyHouseRear,
+      PHOTOS.navyHouseSideInProgress,
+      PHOTOS.additionAfter,
+      PHOTOS.sideEntryStairs,
+      PHOTOS.porchHouseFront,
+      PHOTOS.newBuildAfter,
+    ],
   },
   {
     slug: "deck-patio-construction",
     title: "Deck & Patio Construction",
     category: "Exterior",
     description:
-      "Pressure-treated and composite decks, and paver or concrete patios, built to code with proper footings, not surface-set.",
+      "Pressure-treated and composite decks, plus paver and concrete patios, built to code on proper footings.",
     eyebrow: "footings first, everything else follows",
     intro:
       "A deck is only as good as what's holding it up. We set footings to code depth before any framing goes in, then build pressure-treated or composite decking and paver or concrete patios on top of that.",
@@ -313,8 +432,20 @@ export const SERVICES: Service[] = [
       "Railing and stair construction",
       "Grading and drainage around the patio",
     ],
-    image: "/images/services/deck-patio-construction.webp",
-    imageAlt: "New stone-look paver patio along the back of a large white home.",
+    image: "/images/projects/deck-landscaped-steps.webp",
+    imageAlt: "Composite deck with a wide stair and railing set into landscaped beds.",
+    gallery: [
+      PHOTOS.deckGazebo,
+      PHOTOS.deckWhiteRailing,
+      PHOTOS.paverPatioLamp,
+      PHOTOS.outdoorKitchenPatio,
+      PHOTOS.porchSlateTile,
+      PHOTOS.patioPaversRear,
+      PHOTOS.poolPatioInProgress,
+      PHOTOS.patioFormingExcavation,
+      PHOTOS.coveredLoggiaTile,
+      PHOTOS.poolPatioAfter,
+    ],
   },
 ];
 

@@ -41,18 +41,18 @@ const PROJECT_TYPES = [
 const INFO_CARDS = [
   {
     icon: GeoAlt,
-    label: "Belleville Headquarters",
+    label: "Office",
     value: "31 Bridge St, Belleville, NJ 07109",
   },
   {
     icon: Phone,
-    label: "Call Us Directly",
+    label: "Phone",
     value: "(973) 555-0147",
   },
   {
     icon: Clock,
-    label: "Hours of Operation",
-    value: "Monday – Saturday, 8:00 AM – 5:00 PM",
+    label: "Hours",
+    value: "Monday to Saturday, 8:00 AM to 5:00 PM",
   },
 ];
 
@@ -131,8 +131,8 @@ export default function ContactPage() {
             Get In <span className="text-mvcb-orange">Touch</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-300">
-            Tell us about your project. We&apos;ll walk the property, give you a
-            straight answer on scope, and get you on the schedule.
+            Tell us about your project. We&apos;ll come out, walk the property,
+            and give you a straight answer on scope.
           </p>
         </div>
       </section>
@@ -276,8 +276,8 @@ export default function ContactPage() {
                       role="alert"
                       className="text-sm font-medium text-mvcb-orange"
                     >
-                      Something went wrong &mdash; please try again or call us
-                      directly.
+                      Something went wrong. Please try again, or give us a
+                      call.
                     </p>
                   )}
 
@@ -337,11 +337,11 @@ export default function ContactPage() {
           className="mx-auto flex max-w-6xl flex-col bg-mvcb-black px-8 py-12 sm:px-12 md:px-16 md:py-20"
         >
           <h2 className="text-3xl font-extrabold tracking-[-0.02em] uppercase text-white md:text-5xl">
-            Prefer to Call? Reach Us Directly
+            Rather Talk It Through?
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-400">
-            Skip the form. Call our team to talk through your project and get on
-            the schedule.
+            Call us and we&apos;ll go over the project on the phone. WhatsApp
+            works too.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Action href="tel:+19735550147" size="lg">

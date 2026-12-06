@@ -632,3 +632,16 @@ here so the site stays uniform across pages and sessions.
   `/services/exterior-historic-restoration` URL 308-redirects in `next.config.ts`. Ghost-type
   divider on home reads "Renovated." Position as homes + commercial renovation instead.
 - Date: 2026-11-30
+
+## [Client feedback, Dec 2026] Photos, quality, and portfolio order
+- Real project photos live in `public/images/projects/` (webp, q90, EXIF-corrected, never upscaled; largest side capped at 2400px).
+- Every photo `<Image>` sets `quality={90}` plus a real `sizes`; `next.config.ts` allows `images.qualities: [75, 90]` (required by Next 16).
+- Home and About heroes stay on `under-construction-hero.webp` (user asked to keep the original hero). It is 1254px square, so it softens on very wide screens; a larger original would fix that.
+- `/portfolio` `PROJECTS` order is the "Featured" order: Kitchens & Baths first, then exterior, interior, then the older before/after jobs. Photo-only projects use `photos` (opens a full-size viewer); before/after projects keep the slider.
+- Eyebrow exception: the hero eyebrow reads "Serving NJ - Since 2022" and the coverage eyebrow "North & Central Jersey", both capitalised at the client's request.
+
+### [Imagery] — service subpage "Our Work" galleries
+- Rule: every real job photo is registered once in `lib/project-photos.ts` (`PHOTOS.<name>`, with true pixel width/height). Each `Service` in `lib/services.ts` has a `gallery: Photo[]` drawn from it; `service-detail-page.tsx` renders it as a 1/2-column CSS masonry (`columns-1 sm:columns-2`), natural aspect ratio, never cropped, `quality={90}`.
+- Source photos are converted at native resolution to webp q90 in `public/images/projects/` (never upscaled). The raw PNG/JPEG uploads stay in `public/images/portfolio/`.
+- Adding a photo: convert it, add one `PHOTOS` entry, list it in the relevant `gallery` arrays.
+- Date: 2026-12-05

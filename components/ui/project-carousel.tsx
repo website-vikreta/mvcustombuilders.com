@@ -52,6 +52,7 @@ export default function ProjectCarousel({ items }: { items: Project[] }) {
                 src={project.image}
                 alt={project.alt}
                 fill
+                quality={90}
                 sizes="(min-width: 1024px) 50vw, 86vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />

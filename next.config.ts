@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // 90 is used on photography so the optimizer doesn't soften it; 75 stays the default.
+  images: { qualities: [75, 90] },
   async redirects() {
     return [
       {

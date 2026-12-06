@@ -63,7 +63,7 @@ const QUICK_LINKS = [
   { label: "Our Projects", href: "/portfolio" },
   { label: "Client Testimonials", href: "/testimonials" },
   { label: "Certifications", href: "/certifications" },
-  { label: "Contact Team", href: "/contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function SiteFooter() {
@@ -93,7 +93,7 @@ export default function SiteFooter() {
             </p>
             <p className="mt-3 flex items-start gap-3 text-sm text-white/85">
               <Clock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              Mon &ndash; Sat, 8:00 AM &ndash; 5:00 PM
+              Mon to Sat, 8:00 AM to 5:00 PM
             </p>
             <a
               href="https://www.instagram.com/mv_custom_builders"

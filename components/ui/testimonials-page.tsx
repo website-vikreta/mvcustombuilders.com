@@ -60,8 +60,7 @@ export default function TestimonialsPage() {
             Client Testimonials
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-300">
-            See what our clients say about working with MV Custom Builders on
-            renovation projects across New Jersey.
+            What people said after we finished work on their homes.
           </p>
         </div>
       </section>
@@ -103,11 +102,11 @@ export default function TestimonialsPage() {
           className="mx-auto flex max-w-6xl flex-col gap-6 bg-mvcb-black px-8 py-12 sm:px-12 md:px-16 md:py-20"
         >
           <h2 className="text-2xl font-extrabold tracking-[-0.02em] uppercase text-white md:text-3xl">
-            Had a Great Experience?
+            Worked With Us?
           </h2>
           <p className="max-w-xl text-base leading-relaxed text-neutral-400">
-            Share your feedback on Google or follow our latest projects on
-            Instagram.
+            Leave us a review on Google, or follow new projects as they go up
+            on Instagram.
           </p>
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
             <Action href="https://www.google.com/search?q=MV+Custom+Builders+Belleville+NJ+reviews">
@@ -133,7 +132,7 @@ export default function TestimonialsPage() {
           className="mx-auto flex max-w-6xl flex-col bg-mvcb-black px-8 py-12 sm:px-12 md:px-16 md:py-20"
         >
           <h2 className="text-3xl font-extrabold tracking-[-0.02em] uppercase text-white md:text-5xl">
-            Ready to Be Our Next Success Story?
+            Planning a Renovation?
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-400">
             Tell us about your project and we&apos;ll walk you through scope and

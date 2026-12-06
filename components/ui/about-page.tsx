@@ -20,28 +20,28 @@ const CREDENTIALS = [
     logo: CREDENTIAL_LOGOS.dca,
     title: "DCA Licensed Renovation Contractor",
     description:
-      "Regulated by the NJ Division of Consumer Affairs for safe residential builds.",
+      "Registered with the NJ Division of Consumer Affairs for residential work.",
   },
   {
     icon: ShieldCheck,
     logo: CREDENTIAL_LOGOS.sbe,
     title: "SBE Approved Contractor",
     description:
-      "Official Small Business Enterprise status matching top NJ standards.",
+      "Certified as a Small Business Enterprise under New Jersey's state program.",
   },
   {
     icon: ConeStriped,
     logo: CREDENTIAL_LOGOS.osha,
     title: "OSHA Certified Operations",
     description:
-      "Site compliance held to maximum safety protocols on every job.",
+      "We follow OSHA site safety rules on every job, small ones included.",
   },
   {
     icon: FileEarmarkCheck,
     logo: null,
     title: "Licensed & Insured Coverage",
     description:
-      "Comprehensive structural liability coverage protecting our clients.",
+      "Liability coverage on every job, so a problem on site stays our problem.",
   },
 ];
 
@@ -50,7 +50,7 @@ const WHY_US = [
     icon: Hammer,
     title: "Quality Craftsmanship",
     description:
-      "From foundation repair and structural framing to finish carpentry, every step gets the same attention.",
+      "Foundation repair, framing, and finish carpentry all get the same care. We don't rush one stage to get to the next.",
   },
   {
     icon: ChatSquareText,
@@ -62,13 +62,13 @@ const WHY_US = [
     icon: Calendar,
     title: "On-Time Delivery",
     description:
-      "A structured process that keeps your project on schedule instead of slipping month to month.",
+      "You get a real timeline after the walkthrough, and we plan the work in stages so it doesn't slip month to month.",
   },
   {
     icon: ShieldCheck,
     title: "Licensed & Insured",
     description:
-      "State registration and real insurance coverage back every job, protecting your investment.",
+      "State registration and liability insurance on every job. Ask for the numbers and we'll send them.",
   },
 ];
 
@@ -85,6 +85,8 @@ export default function AboutPage() {
             alt=""
             fill
             priority
+            quality={90}
+            sizes="100vw"
             className="object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-mvcb-black/70" />
@@ -94,9 +96,8 @@ export default function AboutPage() {
             About MV Custom Builders
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-300">
-            Interior and exterior renovations across North &amp; Central
-            Jersey since 2022, for homes and businesses. Real structural work,
-            not a surface fix.
+            We&apos;ve done interior and exterior renovations for homes and
+            businesses across North &amp; Central Jersey since 2022.
           </p>
         </div>
       </section>
@@ -105,27 +106,31 @@ export default function AboutPage() {
       <section className="py-10 md:py-16">
         <div className="mx-auto flex max-w-6xl flex-col gap-10 px-6 sm:px-8 lg:flex-row lg:items-center lg:gap-16">
           <div
-            data-reveal
-            className="flex aspect-[4/3] w-full items-center justify-center  border border-mvcb-line bg-mvcb-sand lg:w-1/2"
+            data-reveal="mask"
+            className="relative aspect-[4/3] w-full overflow-hidden lg:w-1/2"
           >
-            <span className="border border-mvcb-line bg-background px-3 py-1 text-xs font-bold tracking-[0.1em] text-muted-foreground uppercase">
-              Team Photo Coming Soon
-            </span>
+            <Image
+              src="/images/projects/kitchen-demo-in-progress.webp"
+              alt="Our crew at work in a kitchen taken down to the studs."
+              fill
+              quality={90}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
           </div>
           <div data-reveal className="flex flex-col lg:w-1/2">
             <h2 className="text-3xl font-extrabold tracking-[-0.02em] uppercase text-mvcb-black md:text-5xl">
-              Built On Craft, Not Shortcuts
+              How We Started
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              MV Custom Builders LLC was founded on April 14, 2022, with one
-              focus: solid structural work and clean finishes on every job
-              across North and Central Jersey.
+              MV Custom Builders LLC started on April 14, 2022. The plan was
+              simple: get the structural work right and leave clean finishes,
+              on every job in North and Central Jersey.
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              We handle everything from foundations and framing to kitchens,
-              baths, and commercial build-outs. No project is too big or too
-              small, and the same crew sees it through from the first
-              walkthrough to the final coat.
+              We take on foundations, framing, kitchens, baths, and commercial
+              build-outs, large jobs and small ones. The same crew stays on the
+              job from the first walkthrough to the final coat of paint.
             </p>
           </div>
         </div>
@@ -141,11 +146,11 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl px-8 sm:px-12 lg:px-16">
           <div data-reveal className="max-w-2xl">
             <h2 className="text-3xl font-extrabold tracking-[-0.02em] uppercase text-mvcb-black md:text-5xl">
-              Fully Licensed, Certified &amp; Approved
+              Licensed, Certified &amp; Insured
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              We meet New Jersey&apos;s safety, compliance, and consumer
-              protection standards on every job.
+              Every registration below is in our name and can be looked up.
+              Ask for the numbers and we&apos;ll send them.
             </p>
           </div>
 
@@ -185,11 +190,11 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl px-8 sm:px-12 lg:px-16">
           <div data-reveal className="max-w-2xl">
             <h2 className="text-3xl font-extrabold tracking-[-0.02em] uppercase text-mvcb-black md:text-5xl">
-              Why Homeowners Choose MV Custom Builders
+              Why People Hire Us
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-              We bridge the gap between a design plan and the real structural
-              condition of the building.
+              A design plan only works if it fits what&apos;s actually behind
+              the walls. We check that first.
             </p>
           </div>
 
@@ -221,7 +226,7 @@ export default function AboutPage() {
           className="mx-auto flex max-w-6xl flex-col bg-mvcb-black px-8 py-12 sm:px-12 md:px-16 md:py-20"
         >
           <h2 className="text-3xl font-extrabold tracking-[-0.02em] uppercase text-white md:text-5xl">
-            Ready to Start Your Renovation?
+            Tell Us About the Project
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-400">
             Tell us about your home and what needs fixing. We&apos;ll walk the

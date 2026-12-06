@@ -3,7 +3,13 @@
 import { gsap } from "gsap";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeftRight, ArrowRight, Search, X } from "react-bootstrap-icons";
+import {
+  ArrowLeftRight,
+  ArrowRight,
+  Images,
+  Search,
+  X,
+} from "react-bootstrap-icons";
 
 import Action from "@/components/ui/action";
 import BeforeAfterSlider from "@/components/ui/before-after-slider";
@@ -24,7 +30,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-const CATEGORIES = ["All", "Structural", "Interior", "Exterior"] as const;
+const CATEGORIES = [
+  "All",
+  "Kitchens & Baths",
+  "Structural",
+  "Interior",
+  "Exterior",
+] as const;
 
 const SORTS = {
   featured: "Featured",
@@ -33,7 +45,326 @@ const SORTS = {
   category: "Category",
 } as const;
 
-const PROJECTS = [
+type Photo = { src: string; alt: string; width: number; height: number };
+
+type Project = {
+  title: string;
+  category: Exclude<(typeof CATEGORIES)[number], "All">;
+  tag: string;
+  description: string;
+  /** Single-state photo project: opens a full-size photo viewer. */
+  photos?: readonly Photo[];
+  /** Before/after project: opens the drag-to-compare slider. */
+  beforeSrc?: string;
+  afterSrc?: string;
+  beforeAlt?: string;
+  afterAlt?: string;
+};
+
+// Order matters: "Featured" sort keeps this order, so kitchens and baths lead
+// (the client's residential focus), then the rest of the residential work.
+const PROJECTS: readonly Project[] = [
+  {
+    title: "White Kitchen With Quartz Island",
+    category: "Kitchens & Baths",
+    tag: "Kitchen Remodel",
+    description:
+      "White cabinetry to the ceiling, a farmhouse sink, a professional range under a custom hood, and a large quartz island on dark wood flooring.",
+    photos: [
+      {
+        src: "/images/projects/kitchen-island-hood.webp",
+        alt: "Renovated white kitchen with a quartz island, farmhouse sink, and custom range hood.",
+        width: 828,
+        height: 622,
+      },
+    ],
+  },
+  {
+    title: "Open Kitchen With Granite Island",
+    category: "Kitchens & Baths",
+    tag: "Kitchen Remodel",
+    description:
+      "White high-gloss cabinets, integrated appliances, a granite-topped island, and polished marble-look tile running through the room.",
+    photos: [
+      {
+        src: "/images/projects/kitchen-granite-island.webp",
+        alt: "White kitchen with an integrated refrigerator and a granite-topped island.",
+        width: 828,
+        height: 612,
+      },
+      {
+        src: "/images/projects/kitchen-marble-floor.webp",
+        alt: "Open kitchen with white cabinets, a granite island, and a polished marble-look tile floor.",
+        width: 778,
+        height: 926,
+      },
+    ],
+  },
+  {
+    title: "Marble-Look Bath With Tub",
+    category: "Kitchens & Baths",
+    tag: "Bathroom Renovation",
+    description:
+      "Large-format polished tile from floor to ceiling, a recessed shower niche with mosaic accent, crown molding, and a white quartz vanity.",
+    photos: [
+      {
+        src: "/images/projects/bath-marble-tub.webp",
+        alt: "Bathroom with polished marble-look tile walls, a tiled niche, a tub, and a white vanity.",
+        width: 1800,
+        height: 2400,
+      },
+      {
+        src: "/images/projects/bath-marble-vanity.webp",
+        alt: "The same bathroom from the vanity side, showing the quartz top, tub, and tiled niche.",
+        width: 1800,
+        height: 2400,
+      },
+    ],
+  },
+  {
+    title: "Lit-Mirror Bath, Tan Porcelain Tile",
+    category: "Kitchens & Baths",
+    tag: "Bathroom Renovation",
+    description:
+      "Porcelain tile on the walls and floor, a built-in shower seat, an LED mirror, and a white vanity with deep drawers under a window.",
+    photos: [
+      {
+        src: "/images/projects/bath-lit-mirror-tan.webp",
+        alt: "Bathroom with a white vanity, backlit mirror, window, and a tiled walk-in shower with a seat.",
+        width: 2360,
+        height: 2400,
+      },
+    ],
+  },
+  {
+    title: "Bath With Blue Stone-Look Wall",
+    category: "Kitchens & Baths",
+    tag: "Bathroom Renovation",
+    description:
+      "A deep blue stone-look tile wall in the shower against warm gray porcelain, with a wide LED mirror over a white vanity.",
+    photos: [
+      {
+        src: "/images/projects/bath-blue-tile-wall.webp",
+        alt: "Bathroom with a blue stone-look tile shower wall, a wide backlit mirror, and a white vanity.",
+        width: 1800,
+        height: 2400,
+      },
+    ],
+  },
+  {
+    title: "Walk-In Shower & Long Vanity",
+    category: "Kitchens & Baths",
+    tag: "Bathroom Renovation",
+    description:
+      "A frameless walk-in shower with a handheld and rain head, a recessed niche, a shower seat, and a long stone-topped vanity under two lit mirrors.",
+    photos: [
+      {
+        src: "/images/projects/bath-led-vanity.webp",
+        alt: "Long bathroom vanity with a stone top under two backlit mirrors, beside a walk-in shower.",
+        width: 828,
+        height: 616,
+      },
+      {
+        src: "/images/projects/bath-walk-in-shower.webp",
+        alt: "Walk-in shower with a window, built-in seat, and a recessed lit niche.",
+        width: 828,
+        height: 612,
+      },
+    ],
+  },
+  {
+    title: "Gray Marble-Look Walk-In Shower",
+    category: "Kitchens & Baths",
+    tag: "Bathroom Renovation",
+    description:
+      "Dark marble-look wall tile, a pebble shower floor, a recessed niche, and a rain shower head with a window for daylight.",
+    photos: [
+      {
+        src: "/images/projects/shower-gray-tile.webp",
+        alt: "Walk-in shower with gray marble-look tile, a pebble floor, a niche, and a rain shower head.",
+        width: 1206,
+        height: 1561,
+      },
+    ],
+  },
+  {
+    title: "Corner Soaking Tub Bath",
+    category: "Kitchens & Baths",
+    tag: "Bathroom Renovation",
+    description:
+      "A corner jetted tub with a mosaic-tile apron, white tile walls, and a bright window over dark textured floor tile.",
+    photos: [
+      {
+        src: "/images/projects/bath-corner-tub.webp",
+        alt: "Bathroom with a corner jetted tub, mosaic-tile apron, and dark textured floor tile.",
+        width: 828,
+        height: 1073,
+      },
+    ],
+  },
+  {
+    title: "Powder Room Vanity With Sconces",
+    category: "Kitchens & Baths",
+    tag: "Bathroom Renovation",
+    description:
+      "A carved white vanity with a stone top, a framed mirror flanked by wall sconces, and a mosaic tile border across gray walls.",
+    photos: [
+      {
+        src: "/images/projects/bath-vanity-sconces.webp",
+        alt: "White carved vanity with a framed mirror, two wall sconces, and a mosaic tile border.",
+        width: 828,
+        height: 1095,
+      },
+    ],
+  },
+  {
+    title: "Front Steps & Railing Rebuild",
+    category: "Exterior",
+    tag: "Entry Stairs & Siding",
+    description:
+      "New concrete-and-wood front steps under construction, finished with stone-veneer risers, white railing, and refreshed siding.",
+    beforeSrc: "/images/projects/front-steps-during.webp",
+    afterSrc: "/images/projects/front-steps-after.webp",
+    beforeAlt:
+      "House front with the new steps still under construction, framing and a yellow string line in the yard.",
+    afterAlt:
+      "The same house with finished stone-veneer steps, a white railing, and a new walkway.",
+  },
+  {
+    title: "Composite Deck With Gazebo",
+    category: "Exterior",
+    tag: "Decks & Patios",
+    description:
+      "A long composite deck running the length of the yard, ending at a covered gazebo with built-in planters along the fence.",
+    photos: [
+      {
+        src: "/images/projects/deck-gazebo.webp",
+        alt: "Long composite deck leading to a gazebo, with planters along the fence.",
+        width: 1206,
+        height: 1552,
+      },
+    ],
+  },
+  {
+    title: "Deck With Landscaped Steps",
+    category: "Exterior",
+    tag: "Decks & Patios",
+    description:
+      "A raised composite deck with wide steps, a mixed white and black railing, and stepping-stone planting beds below.",
+    photos: [
+      {
+        src: "/images/projects/deck-landscaped-steps.webp",
+        alt: "Raised composite deck with wide steps, mixed railing, and landscaped beds.",
+        width: 1206,
+        height: 914,
+      },
+    ],
+  },
+  {
+    title: "Deck & Ramp With White Railing",
+    category: "Exterior",
+    tag: "Decks & Patios",
+    description:
+      "Composite decking with a gently sloped ramp and white railing, built to meet the house's front entry.",
+    photos: [
+      {
+        src: "/images/projects/deck-white-railing.webp",
+        alt: "Composite deck and ramp with white railing in front of a neighborhood street.",
+        width: 1206,
+        height: 1571,
+      },
+    ],
+  },
+  {
+    title: "Paver Patio With Curved Border",
+    category: "Exterior",
+    tag: "Patios",
+    description:
+      "A pattern-laid paver patio with a dark curved border, set against the back of the house.",
+    photos: [
+      {
+        src: "/images/projects/paver-patio-lamp.webp",
+        alt: "Paver patio with a curved dark border beside a gray-sided house and a lamp post.",
+        width: 1206,
+        height: 878,
+      },
+    ],
+  },
+  {
+    title: "Outdoor Kitchen On A Paver Patio",
+    category: "Exterior",
+    tag: "Outdoor Living",
+    description:
+      "A built-in grill and granite counter on a paver patio, with a white fence closing in the yard.",
+    photos: [
+      {
+        src: "/images/projects/outdoor-kitchen-patio.webp",
+        alt: "Outdoor kitchen with a built-in grill and granite counter on a paver patio.",
+        width: 828,
+        height: 649,
+      },
+    ],
+  },
+  {
+    title: "Covered Porch With Slate Tile",
+    category: "Exterior",
+    tag: "Porch & Hardscape",
+    description:
+      "Large-format slate-look tile under a covered porch, with a brick knee wall and stucco columns.",
+    photos: [
+      {
+        src: "/images/projects/porch-slate-tile.webp",
+        alt: "Covered porch with large-format slate-look tile, a brick wall, and stucco columns.",
+        width: 828,
+        height: 1098,
+      },
+    ],
+  },
+  {
+    title: "Timber-Frame Porch Entry",
+    category: "Exterior",
+    tag: "Porches & Entries",
+    description:
+      "A cedar timber-frame gable over a new composite landing and steps, framing the front door.",
+    photos: [
+      {
+        src: "/images/projects/timber-porch-entry.webp",
+        alt: "Timber-frame gabled porch over a wood front door with composite steps.",
+        width: 1206,
+        height: 1545,
+      },
+    ],
+  },
+  {
+    title: "Polished Tile Room With Feature Wall",
+    category: "Interior",
+    tag: "Tile & Finishes",
+    description:
+      "Large-format polished porcelain underfoot and a full-height stone-pattern feature wall under a recessed ceiling.",
+    photos: [
+      {
+        src: "/images/projects/tile-feature-wall.webp",
+        alt: "Room with large-format polished floor tile and a stone-pattern feature wall.",
+        width: 828,
+        height: 1078,
+      },
+    ],
+  },
+  {
+    title: "Patterned-Tile Restroom",
+    category: "Interior",
+    tag: "Commercial Restroom",
+    description:
+      "A black-and-white patterned cement-look tile floor, dark stall partitions, and deep green walls.",
+    photos: [
+      {
+        src: "/images/projects/restroom-patterned-tile.webp",
+        alt: "Restroom with a black-and-white patterned tile floor, dark stalls, and green walls.",
+        width: 1206,
+        height: 1483,
+      },
+    ],
+  },
   {
     title: "Full-Service Salon Build-Out",
     category: "Interior",
@@ -125,18 +456,16 @@ const PROJECTS = [
     afterAlt:
       "The same house finished in navy siding with white trim and the addition blended into the roofline.",
   },
-] as const;
+];
 
 export default function PortfolioPage() {
   const [query, setQuery] = useState("");
-  const [category, setCategory] =
-    useState<(typeof CATEGORIES)[number]>("All");
+  const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("All");
   const [sort, setSort] = useState<keyof typeof SORTS>("featured");
   const gridRef = useRef<HTMLDivElement>(null);
 
   const filtered = PROJECTS.filter((project) => {
-    const matchesCategory =
-      category === "All" || project.category === category;
+    const matchesCategory = category === "All" || project.category === category;
     const q = query.trim().toLowerCase();
     const matchesQuery =
       !q ||
@@ -191,6 +520,8 @@ export default function PortfolioPage() {
             alt=""
             fill
             priority
+            quality={90}
+            sizes="100vw"
             className="object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-mvcb-black/70" />
@@ -200,9 +531,9 @@ export default function PortfolioPage() {
             See The Transformation
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-300">
-            Seven of our own jobs across North &amp; Central Jersey, from
-            commercial build-outs to additions, porches, and pool decks. Open
-            any project and drag across the photo to compare.
+            Kitchens and bathrooms first, then decks, patios, porches, and the
+            structural and commercial jobs behind them. Open any project for
+            full-size photos, or drag across a before-and-after to compare.
           </p>
         </div>
       </section>
@@ -281,62 +612,94 @@ export default function PortfolioPage() {
               ref={gridRef}
               className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
             >
-              {sorted.map((project) => (
-                <Dialog key={project.title}>
-                  <DialogTrigger className="group flex flex-col overflow-hidden border border-mvcb-line bg-background transition-colors hover:border-mvcb-black">
-                    <div className="relative aspect-[4/3] w-full overflow-hidden">
-                      <Image
-                        src={project.afterSrc}
-                        alt={project.afterAlt}
-                        fill
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 flex items-center justify-center bg-mvcb-black/0 opacity-0 transition-all duration-200 group-hover:bg-mvcb-black/50 group-hover:opacity-100">
-                        <span className="flex items-center gap-2 border border-white px-4 py-2 text-xs font-bold tracking-[0.1em] text-white uppercase">
-                          <ArrowLeftRight
-                            className="h-3.5 w-3.5"
+              {sorted.map((project) => {
+                const isCompare = Boolean(project.beforeSrc);
+                const cover = isCompare
+                  ? { src: project.afterSrc!, alt: project.afterAlt! }
+                  : project.photos![0];
+                return (
+                  <Dialog key={project.title}>
+                    <DialogTrigger className="group flex flex-col overflow-hidden border border-mvcb-line bg-background transition-colors hover:border-mvcb-black">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden">
+                        <Image
+                          src={cover.src}
+                          alt={cover.alt}
+                          fill
+                          quality={90}
+                          sizes="(min-width: 1152px) 368px, (min-width: 640px) 50vw, 100vw"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 flex items-center justify-center bg-mvcb-black/0 opacity-0 transition-all duration-200 group-hover:bg-mvcb-black/50 group-hover:opacity-100">
+                          <span className="flex items-center gap-2 border border-white px-4 py-2 text-xs font-bold tracking-[0.1em] text-white uppercase">
+                            {isCompare ? (
+                              <ArrowLeftRight
+                                className="h-3.5 w-3.5"
+                                aria-hidden="true"
+                              />
+                            ) : (
+                              <Images
+                                className="h-3.5 w-3.5"
+                                aria-hidden="true"
+                              />
+                            )}
+                            {isCompare ? "Compare" : "View photos"}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="flex flex-1 flex-col gap-2 p-6">
+                        <span className="text-xs font-bold tracking-[0.1em] text-mvcb-orange uppercase">
+                          {project.category}
+                        </span>
+                        <h2 className="text-lg font-extrabold tracking-[-0.02em] uppercase text-mvcb-black">
+                          {project.title}
+                        </h2>
+                        <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
+                          {project.description}
+                        </p>
+                        <span className="mt-2 inline-flex items-center gap-2 text-xs font-bold tracking-[0.1em] text-mvcb-black uppercase">
+                          {isCompare ? "View before & after" : "View photos"}
+                          <ArrowRight
+                            className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
                             aria-hidden="true"
                           />
-                          Compare
                         </span>
                       </div>
-                    </div>
-                    <div className="flex flex-1 flex-col gap-2 p-6">
-                      <span className="text-xs font-bold tracking-[0.1em] text-mvcb-orange uppercase">
-                        {project.category}
-                      </span>
-                      <h2 className="text-lg font-extrabold tracking-[-0.02em] uppercase text-mvcb-black">
-                        {project.title}
-                      </h2>
-                      <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
-                        {project.description}
-                      </p>
-                      <span className="mt-2 inline-flex items-center gap-2 text-xs font-bold tracking-[0.1em] text-mvcb-black uppercase">
-                        View before &amp; after
-                        <ArrowRight
-                          className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </div>
-                  </DialogTrigger>
+                    </DialogTrigger>
 
-                  <DialogContent className="max-w-3xl gap-0 p-0">
-                    <div className="p-6 pr-14 pb-4 sm:p-8 sm:pr-16 sm:pb-4">
-                      <DialogTitle>{project.title}</DialogTitle>
-                      <DialogDescription className="mt-1">
-                        {project.tag}
-                      </DialogDescription>
-                    </div>
-                    <BeforeAfterSlider
-                      beforeSrc={project.beforeSrc}
-                      afterSrc={project.afterSrc}
-                      beforeAlt={project.beforeAlt}
-                      afterAlt={project.afterAlt}
-                    />
-                  </DialogContent>
-                </Dialog>
-              ))}
+                    <DialogContent className="max-h-[92svh] max-w-3xl gap-0 overflow-y-auto p-0">
+                      <div className="p-6 pr-14 pb-4 sm:p-8 sm:pr-16 sm:pb-4">
+                        <DialogTitle>{project.title}</DialogTitle>
+                        <DialogDescription className="mt-1">
+                          {project.tag}
+                        </DialogDescription>
+                      </div>
+                      {isCompare ? (
+                        <BeforeAfterSlider
+                          beforeSrc={project.beforeSrc!}
+                          afterSrc={project.afterSrc!}
+                          beforeAlt={project.beforeAlt!}
+                          afterAlt={project.afterAlt!}
+                        />
+                      ) : (
+                        <div className="flex flex-col gap-1">
+                          {project.photos!.map((photo) => (
+                            <Image
+                              key={photo.src}
+                              src={photo.src}
+                              alt={photo.alt}
+                              width={photo.width}
+                              height={photo.height}
+                              quality={90}
+                              sizes="(min-width: 768px) 768px, 100vw"
+                              className="h-auto w-full"
+                            />
+                          ))}
+                        </div>
+                      )}
+                    </DialogContent>
+                  </Dialog>
+                );
+              })}
             </div>
           ) : (
             <p
@@ -356,7 +719,7 @@ export default function PortfolioPage() {
           className="mx-auto flex max-w-6xl flex-col bg-mvcb-black px-8 py-12 sm:px-12 md:px-16 md:py-20"
         >
           <h2 className="text-3xl font-extrabold tracking-[-0.02em] uppercase text-white md:text-5xl">
-            Ready to See Your Home Transformed?
+            Have a Project Like These?
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-400">
             Tell us about your project and we&apos;ll walk you through scope,

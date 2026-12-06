@@ -27,7 +27,7 @@ const CERTIFICATIONS = [
     title: "OSHA Certified",
     issuingBody: "Occupational Safety and Health Administration",
     idLabel: "OSHA CERTIFIED",
-    description: "Site safety protocols followed on every job, on the small ones too.",
+    description: "We follow OSHA site safety rules on every job, small ones included.",
   },
   {
     // Licensed & Insured has no badge file yet — ShieldFillCheck stands in
@@ -37,7 +37,7 @@ const CERTIFICATIONS = [
     issuingBody: "General Liability & Workers' Compensation Insurance",
     idLabel: "POLICY ACTIVE",
     description:
-      "Full structural liability coverage, so a problem on site stays our problem.",
+      "Liability coverage on every job, so a problem on site stays our problem, not yours.",
   },
 ];
 
@@ -53,9 +53,8 @@ export default function CertificationsPage() {
             Certifications &amp; Licenses
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-300">
-            Fully licensed and structured to run wood framing, structural
-            repair, and full renovations with real code compliance, not
-            shortcuts.
+            The registrations and certifications we hold, with the numbers
+            where there are numbers, so you can look them up yourself.
           </p>
         </div>
       </section>
@@ -93,7 +92,7 @@ export default function CertificationsPage() {
                         {title}
                       </h2>
                       <p className="mt-1 text-sm text-muted-foreground">
-                        Issuing Body:{""}
+                        Issued by:{" "}
                         <span className="font-semibold text-mvcb-black">
                           {issuingBody}
                         </span>
@@ -125,13 +124,13 @@ export default function CertificationsPage() {
           data-reveal
           className="mx-auto flex max-w-6xl flex-col gap-6 bg-mvcb-black px-8 py-12 sm:px-12 md:px-16 md:py-20"
         >
-          <h2 className="text-2xl font-extrabold tracking-[-0.02em] uppercase text-mvcb-black md:text-3xl">
-            Your Protection Is Our Priority
+          <h2 className="text-2xl font-extrabold tracking-[-0.02em] uppercase text-white md:text-3xl">
+            Safety On Site
           </h2>
-          <p className="text-base leading-relaxed text-muted-foreground">
-            Every member of our crew is trained on safety protocols before
-            setting foot on a job site. From structural repairs to full
-            renovations, every project follows code, so you&apos;re covered.
+          <p className="text-base leading-relaxed text-neutral-400">
+            Everyone on our crew is trained in site safety before they start
+            on a job. Structural repair or full renovation, the work follows
+            code.
           </p>
         </div>
       </section>
@@ -146,8 +145,8 @@ export default function CertificationsPage() {
             Work With a Licensed, Insured Team
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-400">
-            Make sure your project is handled by a crew that&apos;s actually
-            authorized to do the work.
+            Before you hire anyone, check that they&apos;re registered to do the
+            work. Ask us for our numbers and we&apos;ll send them.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Action href="/contact" size="lg" withArrow>

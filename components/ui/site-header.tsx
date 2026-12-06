@@ -65,7 +65,7 @@ const INSTAGRAM_HANDLE = "@mv_custom_builders";
 const INSTAGRAM_HREF = "https://www.instagram.com/mv_custom_builders";
 
 const BAR_LINK =
-  "flex h-11 items-center gap-2 text-white/70 transition-colors hover:text-white";
+  "flex h-11 items-center gap-2 whitespace-nowrap text-white/70 transition-colors hover:text-white";
 
 export default function SiteHeader() {
   const pathname = usePathname();
@@ -185,10 +185,14 @@ export default function SiteHeader() {
               href={INSTAGRAM_HREF}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(BAR_LINK, "normal-case")}
+              className={cn(
+                BAR_LINK,
+                "min-w-11 justify-center normal-case sm:min-w-0",
+              )}
             >
               <Instagram className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              {INSTAGRAM_HANDLE}
+              {/* icon-only on phones so the phone number keeps its room */}
+              <span className="sr-only sm:not-sr-only">{INSTAGRAM_HANDLE}</span>
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
             <a href={PHONE_HREF} className={BAR_LINK}>
