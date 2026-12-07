@@ -57,8 +57,8 @@ const NAV_LINK_CLASS =
 const MOBILE_NAV_LINK_CLASS =
   "flex min-h-11 items-center py-3 text-sm font-bold tracking-[0.1em] uppercase";
 
-const PHONE_DISPLAY = "(973) 555-0147";
-const PHONE_HREF = "tel:+19735550147";
+const PHONE_DISPLAY = "+1 (201) 256-5288";
+const PHONE_HREF = "tel:+12012565288";
 const EMAIL = "info@mvcustombuilders.com";
 const LOCATION = "Belleville, NJ";
 const INSTAGRAM_HANDLE = "@mv_custom_builders";

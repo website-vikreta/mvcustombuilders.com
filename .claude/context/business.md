@@ -15,7 +15,7 @@ The full marketing site has not been built yet.
   Montclair, Nutley, Bloomfield, Wayne, Paramus, Hackensack, Paterson, Fort Lee. Central
   Jersey towns: Edison, Woodbridge, Union, Elizabeth, Middletown, Brunswick, Princeton,
   Morristown, Summit.
-- Phone: (973) 555-0147. Hours: Mon–Sat, 8:00 AM–5:00 PM.
+- Phone: +1 (201) 256-5288. Hours: Mon–Sat, 8:00 AM–5:00 PM.
 - Licensing: NJ DCA License #13VH12948300, SBE Certification #SBE202409, OSHA certified,
   licensed & insured.
 - 280+ projects completed as of this reference.

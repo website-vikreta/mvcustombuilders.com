@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   ConeStriped,
   FileEarmarkCheck,
-  GeoAlt,
   PatchCheckFill,
   ShieldCheck,
 } from "react-bootstrap-icons";
@@ -143,7 +142,7 @@ const PROCESS_STEPS = [
     step: "02",
     title: "Design & Planning",
     description:
-      "Blueprint prep, engineering checks, and Belleville and DCA permitting, all planned around the structure that's already standing.",
+      "Drawings, engineering review, permit filing, and a firm schedule and budget, all settled before work begins.",
   },
   {
     step: "03",
@@ -215,12 +214,12 @@ const COVERAGE = [
   {
     region: "North Jersey",
     towns:
-      "Clifton, Montclair, Nutley, Wayne, Paramus, Cedar Grove, Rutherford, Fair Lawn, plus more!",
+      "Clifton, Montclair, Nutley, Wayne, Paramus, Cedar Grove, Rutherford, Fair Lawn,",
   },
   {
     region: "Central Jersey",
     towns:
-      "Edison, Woodbridge, Union, Elizabeth, Middletown, Brunswick, Princeton, Morristown, Summit",
+      "Edison, Woodbridge, Union, Elizabeth, Middletown, Brunswick, Princeton, Morristown, Summit,",
   },
 ];
 
@@ -302,13 +301,13 @@ export default function HomePage() {
             Quality That Lasts.
           </h1>
           <p className="mt-8 max-w-xl text-base leading-relaxed text-neutral-300 md:text-lg">
-            We specialize in interior and exterior renovations. No project is too
-            big or too small.
+            We specialize in interior and exterior renovations. No project is
+            too big or too small.
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Action href="/contact" size="lg" withArrow>
-              Start your project
+              Contact us
             </Action>
             <Action
               href="/portfolio"
@@ -563,21 +562,13 @@ export default function HomePage() {
                   {area.region}
                 </h3>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                  {area.towns}
+                  {area.towns}{" "}
+                  <strong className="font-bold text-mvcb-black">
+                    plus more
+                  </strong>
                 </p>
               </div>
             ))}
-
-            <div
-              data-reveal
-              className="flex items-center gap-3 bg-mvcb-cream p-6 text-sm font-bold tracking-[0.05em] text-mvcb-black uppercase"
-            >
-              <GeoAlt
-                className="h-4 w-4 shrink-0 text-mvcb-orange"
-                aria-hidden="true"
-              />
-              31 Bridge St, Belleville, NJ 07109
-            </div>
           </div>
         </div>
       </Section>
@@ -616,12 +607,12 @@ export default function HomePage() {
               Get a free quote
             </Action>
             <Action
-              href="tel:+19735550147"
+              href="tel:+12012565288"
               variant="ghost"
               size="lg"
               tone="dark"
             >
-              (973) 555-0147
+              +1 (201) 256-5288
             </Action>
           </div>
         </div>

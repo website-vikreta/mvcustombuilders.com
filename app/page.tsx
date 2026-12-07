@@ -19,7 +19,7 @@ const LOCAL_BUSINESS_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "GeneralContractor",
   name: "MV Custom Builders",
-  telephone: "+1-973-555-0147",
+  telephone: "+1-201-256-5288",
   address: {
     "@type": "PostalAddress",
     streetAddress: "31 Bridge St",

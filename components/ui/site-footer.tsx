@@ -81,11 +81,11 @@ export default function SiteFooter() {
               Get in touch
             </h2>
             <a
-              href="tel:+19735550147"
+              href="tel:+12012565288"
               className="mt-6 flex items-center gap-3 text-2xl font-extrabold tracking-[-0.02em] text-white underline-offset-4 hover:underline md:text-3xl"
             >
               <TelephoneFill className="h-5 w-5 shrink-0" aria-hidden="true" />
-              (973) 555-0147
+              +1 (201) 256-5288
             </a>
             <p className="mt-6 flex items-start gap-3 text-sm text-white/85">
               <GeoAlt className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />

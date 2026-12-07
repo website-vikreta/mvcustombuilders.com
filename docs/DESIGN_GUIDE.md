@@ -155,7 +155,7 @@ Rules of thumb:
   ```tsx
   <Action href="/contact" size="lg" withArrow>Get a free quote</Action>
   <Action href="/portfolio" variant="secondary" tone="dark">See the work</Action>
-  <Action href="tel:+19735550147" variant="secondary" size="lg">Call us</Action>
+  <Action href="tel:+12012565288" variant="secondary" size="lg">Call us</Action>
   <Action type="submit" loading={sending} loadingLabel="Sending">Send request</Action>
   <Action href="/contact" variant="inline" withArrow>Ask about this job</Action>
   ```

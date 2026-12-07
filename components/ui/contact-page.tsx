@@ -47,7 +47,7 @@ const INFO_CARDS = [
   {
     icon: Phone,
     label: "Phone",
-    value: "(973) 555-0147",
+    value: "+1 (201) 256-5288",
   },
   {
     icon: Clock,
@@ -198,7 +198,7 @@ export default function ContactPage() {
                         type="tel"
                         value={phone}
                         onChange={(event) => setPhone(event.target.value)}
-                        placeholder="(973) 555-0147"
+                        placeholder="+1 (201) 256-5288"
                         className="mt-2 h-11  px-4"
                       />
                     </div>
@@ -344,11 +344,11 @@ export default function ContactPage() {
             works too.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Action href="tel:+19735550147" size="lg">
-              Call (973) 555-0147
+            <Action href="tel:+12012565288" size="lg">
+              Call +1 (201) 256-5288
             </Action>
             <Action
-              href="https://wa.me/19735550147"
+              href="https://wa.me/12012565288"
               variant="secondary"
               tone="dark"
               size="lg"
