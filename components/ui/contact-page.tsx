@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import emailjs from "@emailjs/browser";
 import {
   CheckCircleFill,
@@ -125,8 +126,20 @@ export default function ContactPage() {
       <ScrollRevealInit />
 
       {/* HERO */}
-      <section className="py-10 md:py-16">
-        <div className="mx-auto flex max-w-6xl flex-col bg-mvcb-black px-8 py-12 sm:px-12 md:px-16 md:py-20">
+      <section className="relative w-full overflow-hidden bg-mvcb-black">
+        <div className="absolute inset-0" aria-hidden="true">
+          <Image
+            src="/images/projects/navy-house-rear.webp"
+            alt=""
+            fill
+            priority
+            quality={90}
+            sizes="100vw"
+            className="object-cover opacity-40"
+          />
+          <div className="absolute inset-0 bg-mvcb-black/70" />
+        </div>
+        <div className="relative mx-auto flex max-w-6xl flex-col px-8 py-20 sm:px-12 lg:px-16 md:py-28">
           <h1 className="text-4xl font-extrabold tracking-[-0.02em] uppercase text-white sm:text-5xl md:text-6xl">
             Get In <span className="text-mvcb-orange">Touch</span>
           </h1>
@@ -276,8 +289,7 @@ export default function ContactPage() {
                       role="alert"
                       className="text-sm font-medium text-mvcb-orange"
                     >
-                      Something went wrong. Please try again, or give us a
-                      call.
+                      Something went wrong. Please try again, or give us a call.
                     </p>
                   )}
 
