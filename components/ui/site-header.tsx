@@ -113,6 +113,8 @@ export default function SiteHeader() {
       "(prefers-reduced-motion: reduce)",
     ).matches;
     const barHeight = bar.offsetHeight;
+    // Bar is hidden below sm, so there is nothing to fold.
+    if (!barHeight) return;
     // Hysteresis: hide only once scrolled past the bar's own height, show
     // again only once scrolled back up well below that point. A single
     // shared threshold flips both ways off the same pixel — and the
@@ -156,7 +158,10 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 bg-background/92 backdrop-blur-md">
-      <div ref={barRef} className="overflow-hidden bg-mvcb-black">
+      <div
+        ref={barRef}
+        className="hidden overflow-hidden bg-mvcb-black sm:block"
+      >
         <div
           className={cn(
             CONTAINER,
