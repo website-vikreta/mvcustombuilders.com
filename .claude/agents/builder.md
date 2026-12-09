@@ -33,9 +33,9 @@ Animation:     gsap + ScrollTrigger, wired once per page by components/ui/scroll
 
 ### Routing (current)
 ```
-/  /about  /services  /portfolio  /testimonials  /certifications  /contact  /legal
+/  /about  /services  /portfolio   /certifications  /contact  /legal
 ```
-Eight live routes, each `app/<route>/page.tsx` (metadata + SiteHeader/SiteFooter only)
+Seven live routes, each `app/<route>/page.tsx` (metadata + SiteHeader/SiteFooter only)
 wrapping a `components/ui/<route>-page.tsx`. Don't scaffold further routes (`/blog`,
 `/careers`, ...) ahead of being asked, and don't link to one that doesn't exist — route to
 `/contact` instead.

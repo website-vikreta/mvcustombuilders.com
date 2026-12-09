@@ -2,6 +2,7 @@
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -28,7 +29,6 @@ const NAV_LINKS = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
-  { label: "Testimonials", href: "/testimonials" },
 ];
 
 /** The six most-searched services, linked to their real subpages. */
@@ -219,15 +219,17 @@ export default function SiteHeader() {
       >
         <Link
           href="/"
-          className="flex flex-col leading-none"
+          className="flex items-center"
           onClick={() => setOpen(false)}
         >
-          <span className="text-base font-extrabold tracking-[-0.02em] text-mvcb-black uppercase md:text-lg">
-            MV Custom
-          </span>
-          <span className="text-[0.65rem] font-bold tracking-[0.3em] text-mvcb-orange uppercase">
-            Builders
-          </span>
+          <Image
+            src="/mv_custom_builders_counters_transparent.png"
+            alt="MV Custom Builders"
+            width={2172}
+            height={724}
+            priority
+            className="h-12 w-auto md:h-16"
+          />
         </Link>
 
         {/* items-start, not items-center: the Services wrapper is taller than
