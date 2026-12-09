@@ -147,7 +147,7 @@ export default function UnderConstructionBlock() {
                     role="alert"
                     className="mt-2 text-left text-sm font-medium text-mvcb-orange-strong"
                   >
-                    Something went wrong &mdash; please try again or call us
+                    Something went wrong. Please try again or call us
                     directly.
                   </p>
                 )}

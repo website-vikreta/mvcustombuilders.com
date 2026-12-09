@@ -2,6 +2,7 @@
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -28,7 +29,6 @@ const NAV_LINKS = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
-  { label: "Testimonials", href: "/testimonials" },
 ];
 
 /** The six most-searched services, linked to their real subpages. */
@@ -113,6 +113,8 @@ export default function SiteHeader() {
       "(prefers-reduced-motion: reduce)",
     ).matches;
     const barHeight = bar.offsetHeight;
+    // Bar is hidden below sm, so there is nothing to fold.
+    if (!barHeight) return;
     // Hysteresis: hide only once scrolled past the bar's own height, show
     // again only once scrolled back up well below that point. A single
     // shared threshold flips both ways off the same pixel — and the
@@ -156,7 +158,10 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 bg-background/92 backdrop-blur-md">
-      <div ref={barRef} className="overflow-hidden bg-mvcb-black">
+      <div
+        ref={barRef}
+        className="hidden overflow-hidden bg-mvcb-black sm:block"
+      >
         <div
           className={cn(
             CONTAINER,
@@ -214,15 +219,17 @@ export default function SiteHeader() {
       >
         <Link
           href="/"
-          className="flex flex-col leading-none"
+          className="flex items-center"
           onClick={() => setOpen(false)}
         >
-          <span className="text-base font-extrabold tracking-[-0.02em] text-mvcb-black uppercase md:text-lg">
-            MV Custom
-          </span>
-          <span className="text-[0.65rem] font-bold tracking-[0.3em] text-mvcb-orange uppercase">
-            Builders
-          </span>
+          <Image
+            src="/mv_custom_builders_counters_transparent.png"
+            alt="MV Custom Builders"
+            width={2172}
+            height={724}
+            priority
+            className="h-12 w-auto md:h-16"
+          />
         </Link>
 
         {/* items-start, not items-center: the Services wrapper is taller than

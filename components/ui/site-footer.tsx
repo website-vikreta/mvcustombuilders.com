@@ -61,7 +61,6 @@ const QUICK_LINKS = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Our Projects", href: "/portfolio" },
-  { label: "Client Testimonials", href: "/testimonials" },
   { label: "Certifications", href: "/certifications" },
   { label: "Contact", href: "/contact" },
 ];
