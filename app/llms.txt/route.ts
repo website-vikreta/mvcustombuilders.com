@@ -18,7 +18,6 @@ export function GET() {
 - [About](${SITE_URL}/about)
 - [Services](${SITE_URL}/services)
 - [Portfolio](${SITE_URL}/portfolio)
-- [Testimonials](${SITE_URL}/testimonials)
 - [Certifications](${SITE_URL}/certifications)
 - [Contact](${SITE_URL}/contact): request a consultation
 

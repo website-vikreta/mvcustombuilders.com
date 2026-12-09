@@ -8,7 +8,6 @@ const PAGES = [
   "/about",
   "/services",
   "/portfolio",
-  "/testimonials",
   "/certifications",
   "/contact",
   "/privacy-policy",
