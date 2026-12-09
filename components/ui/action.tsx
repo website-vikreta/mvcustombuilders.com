@@ -1,3 +1,6 @@
+"use client";
+
+import { sendGAEvent } from "@next/third-parties/google";
 import Link from "next/link";
 import type { MouseEventHandler, ReactNode } from "react";
 import { ArrowRepeat, ArrowRight } from "react-bootstrap-icons";
@@ -108,6 +111,21 @@ const ICON: Record<Size, string> = {
   lg: "h-4 w-4",
 };
 
+/** Every Action click is reported to GA4 as `cta_click`. */
+function trackClick(
+  label: ReactNode,
+  href: string | undefined,
+  variant: Variant,
+  ariaLabel: string | undefined,
+) {
+  sendGAEvent("event", "cta_click", {
+    cta_label:
+      ariaLabel ?? (typeof label === "string" ? label : (href ?? "unknown")),
+    cta_href: href ?? "button",
+    cta_variant: variant,
+  });
+}
+
 function isExternal(href: string) {
   return /^https?:\/\//.test(href);
 }
@@ -134,6 +152,10 @@ export default function Action({
   ...aria
 }: ActionProps) {
   const inline = variant === "inline";
+  const handleClick: MouseEventHandler<HTMLElement> = (e) => {
+    trackClick(children, href, variant, aria["aria-label"]);
+    onClick?.(e);
+  };
 
   const classes = cn(
     BASE,
@@ -209,7 +231,7 @@ export default function Action({
         type={type}
         disabled={disabled || loading}
         aria-busy={loading || undefined}
-        onClick={onClick}
+        onClick={handleClick}
         className={classes}
         {...aria}
       >
@@ -224,7 +246,7 @@ export default function Action({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={onClick}
+        onClick={handleClick}
         className={classes}
         {...aria}
       >
@@ -236,14 +258,14 @@ export default function Action({
 
   if (isSameDocument(href)) {
     return (
-      <a href={href} onClick={onClick} className={classes} {...aria}>
+      <a href={href} onClick={handleClick} className={classes} {...aria}>
         {body}
       </a>
     );
   }
 
   return (
-    <Link href={href} onClick={onClick} className={classes} {...aria}>
+    <Link href={href} onClick={handleClick} className={classes} {...aria}>
       {body}
     </Link>
   );
