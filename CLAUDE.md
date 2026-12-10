@@ -9,9 +9,14 @@ shadcn/ui (`radix-nova` style). Seven live routes: `/`, `/about`,
   
 ## Hard rules — never break these
 
-1. **Never `git commit` or `git push`.** Leave the working tree as-is and let
-   the user review and commit themselves — no exceptions, even if a task
-   feels "done" or the user says "save that."
+1. **Never `git commit` or `git push` on your own.** Leave the working tree
+   as-is and let the user review and commit themselves, even if a task feels
+   "done" or the user says "save that." **Sole exception:** when the user
+   explicitly asks in chat, in the current session, to commit, push, or
+   raise a PR, do exactly that and nothing wider. Commit only the files for
+   the task, push the branch to `upstream`, and open the PR against
+   `releases/2026-08` (see `.claude/learning.md`). The permission covers
+   that one request and does not carry over to later work.
 2. **Mobile-first.** Design and write CSS for the smallest viewport first,
    then layer on `sm:` / `md:` / `lg:` overrides. Never write desktop styles
    and patch mobile in after.
