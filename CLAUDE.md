@@ -3,8 +3,8 @@
 Marketing website for a renovation contractor doing **interior and exterior
 renovations for homes and commercial spaces**. The client does not want any
 historic-restoration positioning on the site. Next.js 16 (App Router) + Tailwind v4 +
-shadcn/ui (`radix-nova` style). Eight live routes: `/`, `/about`,
-`/services`, `/portfolio`, `/testimonials`, `/certifications`, `/contact`,
+shadcn/ui (`radix-nova` style). Seven live routes: `/`, `/about`,
+`/services`, `/portfolio`, `/certifications`, `/contact`,
 `/legal`.
   
 ## Hard rules — never break these

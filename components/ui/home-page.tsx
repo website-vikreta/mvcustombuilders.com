@@ -19,7 +19,6 @@ import {
   SectionHeading,
 } from "@/components/ui/section";
 import StatCounters from "@/components/ui/stat-counters";
-import TestimonialCarousel from "@/components/ui/testimonial-carousel";
 import { CREDENTIAL_LOGOS } from "@/lib/credential-logos";
 
 const TRUST_BADGES = [
@@ -155,27 +154,6 @@ const PROCESS_STEPS = [
     title: "Final Walkthrough",
     description:
       "A room-by-room inspection with you, every permit and certification handed over, and the keys back in your hands.",
-  },
-];
-
-const TESTIMONIALS = [
-  {
-    quote:
-      "MV Custom Builders renovated our home in Belleville from the framing up. Their attention to structural integrity and finish work is unmatched.",
-    name: "Robert & Maria S.",
-    location: "Belleville, NJ",
-  },
-  {
-    quote:
-      "Our master bedroom addition and kitchen remodel finished right on budget. Communication through the whole design phase was flawless.",
-    name: "Jason K.",
-    location: "Montclair, NJ",
-  },
-  {
-    quote:
-      "Very professional crew. They handled framing and insulation to a genuinely high standard. True craftsmen who take pride in the work.",
-    name: "Daniel L.",
-    location: "Clifton, NJ",
   },
 ];
 
@@ -521,30 +499,6 @@ export default function HomePage() {
             </li>
           ))}
         </ol>
-      </Section>
-
-      {/* TESTIMONIALS */}
-      <Section id="testimonials">
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <SectionHeading
-            eyebrow="in their words"
-            title="What owners tell us"
-            intro="Three of the people whose houses we've worked on."
-          />
-          <div data-reveal className="shrink-0">
-            <Action
-              href="https://www.google.com/search?q=MV+Custom+Builders+Belleville+NJ+reviews"
-              variant="secondary"
-              withArrow
-            >
-              All reviews
-            </Action>
-          </div>
-        </div>
-
-        <div data-reveal="mask" className={CONTENT_GAP}>
-          <TestimonialCarousel items={TESTIMONIALS} />
-        </div>
       </Section>
 
       {/* COVERAGE */}

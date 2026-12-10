@@ -27,7 +27,8 @@ const CERTIFICATIONS = [
     title: "OSHA Certified",
     issuingBody: "Occupational Safety and Health Administration",
     idLabel: "OSHA CERTIFIED",
-    description: "We follow OSHA site safety rules on every job, small ones included.",
+    description:
+      "We follow OSHA site safety rules on every job, small ones included.",
   },
   {
     // Licensed & Insured has no badge file yet — ShieldFillCheck stands in
@@ -47,14 +48,26 @@ export default function CertificationsPage() {
       <ScrollRevealInit />
 
       {/* HERO */}
-      <section className="py-10 md:py-16">
-        <div className="mx-auto flex max-w-6xl flex-col bg-mvcb-black px-8 py-12 sm:px-12 md:px-16 md:py-20">
+      <section className="relative w-full overflow-hidden bg-mvcb-black">
+        <div className="absolute inset-0" aria-hidden="true">
+          <Image
+            src="/images/projects/garage-build.webp"
+            alt=""
+            fill
+            priority
+            quality={90}
+            sizes="100vw"
+            className="object-cover opacity-40"
+          />
+          <div className="absolute inset-0 bg-mvcb-black/70" />
+        </div>
+        <div className="relative mx-auto flex max-w-6xl flex-col px-8 py-20 sm:px-12 lg:px-16 md:py-28">
           <h1 className="text-4xl font-extrabold tracking-[-0.02em] uppercase text-white sm:text-5xl md:text-6xl">
             Certifications &amp; Licenses
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-300">
-            The registrations and certifications we hold, with the numbers
-            where there are numbers, so you can look them up yourself.
+            The registrations and certifications we hold, with the numbers where
+            there are numbers, so you can look them up yourself.
           </p>
         </div>
       </section>
@@ -128,9 +141,8 @@ export default function CertificationsPage() {
             Safety On Site
           </h2>
           <p className="text-base leading-relaxed text-neutral-400">
-            Everyone on our crew is trained in site safety before they start
-            on a job. Structural repair or full renovation, the work follows
-            code.
+            Everyone on our crew is trained in site safety before they start on
+            a job. Structural repair or full renovation, the work follows code.
           </p>
         </div>
       </section>
