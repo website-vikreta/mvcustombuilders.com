@@ -306,8 +306,8 @@ export default function HomePage() {
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Action href="/contact" size="lg" withArrow>
-              Contact us
+            <Action href="tel:+12012565288" size="lg" withArrow>
+             CALL +1 (201) 256-5288
             </Action>
             <Action
               href="/portfolio"
