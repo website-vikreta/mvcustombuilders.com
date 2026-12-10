@@ -11,8 +11,7 @@ const jakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  robots: IS_INDEXABLE ? undefined : { index: false, follow: false },
+  metadataBase: new URL("https://mvcustombuilders.com"),
   title: "MV Custom Builders",
   description: "MV Custom Builders handles interior and exterior renovations for homes and businesses in New Jersey.",
 };
