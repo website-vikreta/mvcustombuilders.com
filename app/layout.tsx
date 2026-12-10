@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
+import { IS_INDEXABLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const jakartaSans = Plus_Jakarta_Sans({
